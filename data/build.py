@@ -179,6 +179,13 @@ g(7,'c1r1','5-12-2026','2026-12-05','clear',[
  P('Ri',[10,9,11,12,11],53,[(7,1),(4,0),(3,0),(8,3),(8,1)],35,1,89)],
  notes=['Single pad from the photo uploaded on 5 Dec 2026.'])
 
+g(8,'c1r1','10-12-2026','2026-12-10','clear',[
+ P('Ph',[18,13,4,18,8],61,[(4,0),(7,0),(8,1),(6,1),(6,1)],34,0,95),
+ P('Sh',[5,14,17,18,5],59,[(4,0),(5,0),(9,3),(9,3),(3,0)],36,1,96),
+ P('Su',[13,18,11,3,8],53,[(9,3),(7,0),(6,0),(2,0),(9,3)],39,0,92),
+ P('Ni',[13,11,18,3,18],63,[(7,1),(10,3),(6,0),(4,0),(3,0)],34,1,98)],
+ notes=['Single pad from the photo uploaded on 10 Dec 2026.'])
+
 out=[]
 issues=[]
 for i,gm in enumerate(G):
@@ -206,7 +213,7 @@ for i,gm in enumerate(G):
     tot={p['name']:p['total_written'] for p in players if p['total_written'] is not None}
     mx=max(tot.values()); winners=[n for n,v in tot.items() if v==mx]
     out.append(dict(id=gid,date=gm['iso'],date_raw=gm['date_raw'],date_confidence=gm['date_conf'],date_prefix_text=gm['prefix'],
-        source_photo=['photo1.jpg (c1a15e34….jpg)','photo2.jpg (01M5SFKR….jpg)','photo upload 25 Oct 2026 (single pad)','photo upload 27 Oct 2026 (single pad)','photo upload 7 Nov 2026 (single pad)','photo upload 9 Nov 2026 (single pad)','photo upload 5 Dec 2026 (single pad)'][gm['photo']-1],
+        source_photo=['photo1.jpg (c1a15e34….jpg)','photo2.jpg (01M5SFKR….jpg)','photo upload 25 Oct 2026 (single pad)','photo upload 27 Oct 2026 (single pad)','photo upload 7 Nov 2026 (single pad)','photo upload 9 Nov 2026 (single pad)','photo upload 5 Dec 2026 (single pad)','photo upload 10 Dec 2026 (single pad)'][gm['photo']-1],
         grid_position=dict(col=int(gm['pos'][1]),row=int(gm['pos'][3]),note='position in the photo as taken (landscape, pads sideways): col 1 = leftmost column of pads, row 1 = top'),
         crop=f"crops/p{gm['photo']}_{gm['pos']}.jpg", num_players=len(players), players=players,
         winners_by_written_total=winners, notes=gm['notes']))

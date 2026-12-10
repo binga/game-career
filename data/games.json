@@ -6133,6 +6133,198 @@
     "Ph"
    ],
    "game_no": 37
+  },
+  {
+   "id": "p8-c1r1",
+   "date": "2026-12-10",
+   "date_raw": "10-12-2026",
+   "date_confidence": "clear",
+   "date_prefix_text": null,
+   "source_photo": "photo upload 10 Dec 2026 (single pad)",
+   "grid_position": {
+    "col": 1,
+    "row": 1,
+    "note": "position in the photo as taken (landscape, pads sideways): col 1 = leftmost column of pads, row 1 = top"
+   },
+   "crop": "crops/p8_c1r1.jpg",
+   "num_players": 4,
+   "players": [
+    {
+     "name": "Ph",
+     "wildlife": {
+      "bear": 18,
+      "elk": 13,
+      "salmon": 4,
+      "hawk": 18,
+      "fox": 8
+     },
+     "habitats": {
+      "mountain": {
+       "corridor": 4,
+       "bonus": 0
+      },
+      "forest": {
+       "corridor": 7,
+       "bonus": 0
+      },
+      "prairie": {
+       "corridor": 8,
+       "bonus": 1
+      },
+      "wetland": {
+       "corridor": 6,
+       "bonus": 1
+      },
+      "river": {
+       "corridor": 6,
+       "bonus": 1
+      }
+     },
+     "wildlife_subtotal_written": 61,
+     "wildlife_subtotal_computed": 61,
+     "habitat_corridor_total": 31,
+     "habitat_bonus_total": 3,
+     "habitat_subtotal_written": 34,
+     "habitat_subtotal_computed": 34,
+     "nature_tokens": 0,
+     "total_written": 95,
+     "arithmetic_ok": true
+    },
+    {
+     "name": "Sh",
+     "wildlife": {
+      "bear": 5,
+      "elk": 14,
+      "salmon": 17,
+      "hawk": 18,
+      "fox": 5
+     },
+     "habitats": {
+      "mountain": {
+       "corridor": 4,
+       "bonus": 0
+      },
+      "forest": {
+       "corridor": 5,
+       "bonus": 0
+      },
+      "prairie": {
+       "corridor": 9,
+       "bonus": 3
+      },
+      "wetland": {
+       "corridor": 9,
+       "bonus": 3
+      },
+      "river": {
+       "corridor": 3,
+       "bonus": 0
+      }
+     },
+     "wildlife_subtotal_written": 59,
+     "wildlife_subtotal_computed": 59,
+     "habitat_corridor_total": 30,
+     "habitat_bonus_total": 6,
+     "habitat_subtotal_written": 36,
+     "habitat_subtotal_computed": 36,
+     "nature_tokens": 1,
+     "total_written": 96,
+     "arithmetic_ok": true
+    },
+    {
+     "name": "Su",
+     "wildlife": {
+      "bear": 13,
+      "elk": 18,
+      "salmon": 11,
+      "hawk": 3,
+      "fox": 8
+     },
+     "habitats": {
+      "mountain": {
+       "corridor": 9,
+       "bonus": 3
+      },
+      "forest": {
+       "corridor": 7,
+       "bonus": 0
+      },
+      "prairie": {
+       "corridor": 6,
+       "bonus": 0
+      },
+      "wetland": {
+       "corridor": 2,
+       "bonus": 0
+      },
+      "river": {
+       "corridor": 9,
+       "bonus": 3
+      }
+     },
+     "wildlife_subtotal_written": 53,
+     "wildlife_subtotal_computed": 53,
+     "habitat_corridor_total": 33,
+     "habitat_bonus_total": 6,
+     "habitat_subtotal_written": 39,
+     "habitat_subtotal_computed": 39,
+     "nature_tokens": 0,
+     "total_written": 92,
+     "arithmetic_ok": true
+    },
+    {
+     "name": "Ni",
+     "wildlife": {
+      "bear": 13,
+      "elk": 11,
+      "salmon": 18,
+      "hawk": 3,
+      "fox": 18
+     },
+     "habitats": {
+      "mountain": {
+       "corridor": 7,
+       "bonus": 1
+      },
+      "forest": {
+       "corridor": 10,
+       "bonus": 3
+      },
+      "prairie": {
+       "corridor": 6,
+       "bonus": 0
+      },
+      "wetland": {
+       "corridor": 4,
+       "bonus": 0
+      },
+      "river": {
+       "corridor": 3,
+       "bonus": 0
+      }
+     },
+     "wildlife_subtotal_written": 63,
+     "wildlife_subtotal_computed": 63,
+     "habitat_corridor_total": 30,
+     "habitat_bonus_total": 4,
+     "habitat_subtotal_written": 34,
+     "habitat_subtotal_computed": 34,
+     "nature_tokens": 1,
+     "total_written": 98,
+     "arithmetic_ok": true
+    }
+   ],
+   "winners_by_written_total": [
+    "Ni"
+   ],
+   "notes": [
+    "Single pad from the photo uploaded on 10 Dec 2026."
+   ],
+   "date_best_guess": "2026-12-10",
+   "winner_after_nature_token_tiebreak": [
+    "Ni"
+   ],
+   "game_no": 38
   }
  ]
 }

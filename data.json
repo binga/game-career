@@ -30,21 +30,21 @@
  },
  "group": {
   "wildlife": {
-   "bear": 10.85,
-   "elk": 11.41,
-   "salmon": 11.19,
-   "hawk": 12.11,
-   "fox": 9.21
+   "bear": 10.9,
+   "elk": 11.49,
+   "salmon": 11.23,
+   "hawk": 12.06,
+   "fox": 9.23
   },
   "habitats": {
-   "mountain": 6.8,
-   "forest": 7.08,
-   "prairie": 7.11,
-   "wetland": 7.1,
-   "river": 6.96
+   "mountain": 6.81,
+   "forest": 7.11,
+   "prairie": 7.15,
+   "wetland": 7.07,
+   "river": 6.94
   },
-  "nature": 1.66,
-  "avg_score": 91.57
+  "nature": 1.62,
+  "avg_score": 91.69
  },
  "games": [
   {
@@ -5783,24 +5783,207 @@
      "issues": []
     }
    ]
+  },
+  {
+   "no": 38,
+   "id": "p8-c1r1",
+   "date": "2026-12-10",
+   "date_uncertain": false,
+   "date_raw": "10-12-2026",
+   "date_note": "clear",
+   "n": 4,
+   "winners": [
+    "Ni"
+   ],
+   "tied_on_total": false,
+   "win_margin": 2,
+   "notes": [
+    "Single pad from the photo uploaded on 10 Dec 2026."
+   ],
+   "players": [
+    {
+     "id": "Ni",
+     "total": 98,
+     "pos": 1,
+     "win": true,
+     "margin": 2,
+     "wildlife": {
+      "bear": 13,
+      "elk": 11,
+      "salmon": 18,
+      "hawk": 3,
+      "fox": 18
+     },
+     "habitats": {
+      "mountain": {
+       "corridor": 7,
+       "bonus": 1
+      },
+      "forest": {
+       "corridor": 10,
+       "bonus": 3
+      },
+      "prairie": {
+       "corridor": 6,
+       "bonus": 0
+      },
+      "wetland": {
+       "corridor": 4,
+       "bonus": 0
+      },
+      "river": {
+       "corridor": 3,
+       "bonus": 0
+      }
+     },
+     "w_sub": 63,
+     "h_sub": 34,
+     "nature": 1,
+     "notes": {},
+     "issues": []
+    },
+    {
+     "id": "Sh",
+     "total": 96,
+     "pos": 2,
+     "win": false,
+     "margin": -2,
+     "wildlife": {
+      "bear": 5,
+      "elk": 14,
+      "salmon": 17,
+      "hawk": 18,
+      "fox": 5
+     },
+     "habitats": {
+      "mountain": {
+       "corridor": 4,
+       "bonus": 0
+      },
+      "forest": {
+       "corridor": 5,
+       "bonus": 0
+      },
+      "prairie": {
+       "corridor": 9,
+       "bonus": 3
+      },
+      "wetland": {
+       "corridor": 9,
+       "bonus": 3
+      },
+      "river": {
+       "corridor": 3,
+       "bonus": 0
+      }
+     },
+     "w_sub": 59,
+     "h_sub": 36,
+     "nature": 1,
+     "notes": {},
+     "issues": []
+    },
+    {
+     "id": "Ph",
+     "total": 95,
+     "pos": 3,
+     "win": false,
+     "margin": -3,
+     "wildlife": {
+      "bear": 18,
+      "elk": 13,
+      "salmon": 4,
+      "hawk": 18,
+      "fox": 8
+     },
+     "habitats": {
+      "mountain": {
+       "corridor": 4,
+       "bonus": 0
+      },
+      "forest": {
+       "corridor": 7,
+       "bonus": 0
+      },
+      "prairie": {
+       "corridor": 8,
+       "bonus": 1
+      },
+      "wetland": {
+       "corridor": 6,
+       "bonus": 1
+      },
+      "river": {
+       "corridor": 6,
+       "bonus": 1
+      }
+     },
+     "w_sub": 61,
+     "h_sub": 34,
+     "nature": 0,
+     "notes": {},
+     "issues": []
+    },
+    {
+     "id": "Su",
+     "total": 92,
+     "pos": 4,
+     "win": false,
+     "margin": -6,
+     "wildlife": {
+      "bear": 13,
+      "elk": 18,
+      "salmon": 11,
+      "hawk": 3,
+      "fox": 8
+     },
+     "habitats": {
+      "mountain": {
+       "corridor": 9,
+       "bonus": 3
+      },
+      "forest": {
+       "corridor": 7,
+       "bonus": 0
+      },
+      "prairie": {
+       "corridor": 6,
+       "bonus": 0
+      },
+      "wetland": {
+       "corridor": 2,
+       "bonus": 0
+      },
+      "river": {
+       "corridor": 9,
+       "bonus": 3
+      }
+     },
+     "w_sub": 53,
+     "h_sub": 39,
+     "nature": 0,
+     "notes": {},
+     "issues": []
+    }
+   ]
   }
  ],
  "players": {
   "Ph": {
    "id": "Ph",
    "name": "Phani",
-   "games": 36,
-   "scored_games": 36,
+   "games": 37,
+   "scored_games": 37,
    "wins": 17,
-   "win_pct": 47.2,
-   "avg": 93.5,
+   "win_pct": 45.9,
+   "avg": 93.54,
    "best": 108,
    "worst": 79,
-   "avg_pos": 1.81,
-   "avg_margin": -1.67,
-   "last5_avg": 90.2,
+   "avg_pos": 1.84,
+   "avg_margin": -1.7,
+   "last5_avg": 92.0,
    "first_date": "2025-12-24",
-   "last_date": "2026-12-05",
+   "last_date": "2026-12-10",
    "series": [
     {
      "no": 1,
@@ -6125,6 +6308,15 @@
      "pos": 1,
      "n": 4,
      "win": true
+    },
+    {
+     "no": 38,
+     "date": "2026-12-10",
+     "approx": false,
+     "score": 95,
+     "pos": 3,
+     "n": 4,
+     "win": false
     }
    ],
    "rolling5": [
@@ -6163,80 +6355,82 @@
     90.2,
     89.4,
     90.2,
-    90.2
+    90.2,
+    92.0
    ],
    "trend_line": [
-    93.75,
-    93.74,
-    93.72,
-    93.71,
-    93.69,
-    93.68,
-    93.67,
+    93.66,
+    93.66,
     93.65,
     93.64,
+    93.64,
+    93.63,
+    93.62,
     93.62,
     93.61,
+    93.6,
+    93.6,
     93.59,
     93.58,
+    93.57,
+    93.57,
     93.56,
     93.55,
+    93.55,
     93.54,
+    93.53,
+    93.53,
     93.52,
     93.51,
+    93.51,
+    93.5,
+    93.49,
     93.49,
     93.48,
+    93.47,
+    93.46,
     93.46,
     93.45,
     93.44,
+    93.44,
+    93.43,
     93.42,
-    93.41,
-    93.39,
-    93.38,
-    93.36,
-    93.35,
-    93.33,
-    93.32,
-    93.31,
-    93.29,
-    93.28,
-    93.26,
-    93.25
+    93.42
    ],
-   "slope_per10": -0.14,
+   "slope_per10": -0.07,
    "trend_label": "Steady (about -0.1 points per 10 games)",
    "main": true,
    "wildlife_avg": {
-    "bear": 10.44,
-    "elk": 11.92,
-    "salmon": 10.42,
-    "hawk": 12.78,
-    "fox": 9.03
+    "bear": 10.65,
+    "elk": 11.95,
+    "salmon": 10.24,
+    "hawk": 12.92,
+    "fox": 9.0
    },
    "habitat_avg": {
-    "mountain": 7.44,
-    "forest": 7.47,
-    "prairie": 7.83,
+    "mountain": 7.35,
+    "forest": 7.46,
+    "prairie": 7.86,
     "wetland": 6.86,
-    "river": 7.58
+    "river": 7.57
    },
    "wildlife_edge": {
-    "bear": -0.41,
-    "elk": 0.51,
-    "salmon": -0.77,
-    "hawk": 0.67,
-    "fox": -0.18
+    "bear": -0.25,
+    "elk": 0.46,
+    "salmon": -0.99,
+    "hawk": 0.86,
+    "fox": -0.23
    },
    "habitat_edge": {
-    "mountain": 0.64,
-    "forest": 0.39,
-    "prairie": 0.72,
-    "wetland": -0.24,
-    "river": 0.62
+    "mountain": 0.54,
+    "forest": 0.35,
+    "prairie": 0.71,
+    "wetland": -0.21,
+    "river": 0.63
    },
-   "avg_w_sub": 54.58,
-   "avg_h_sub": 37.25,
-   "avg_nature": 1.67,
+   "avg_w_sub": 54.76,
+   "avg_h_sub": 37.16,
+   "avg_nature": 1.62,
    "top_animals": [
     "hawk",
     "elk"
@@ -6247,15 +6441,15 @@
    "h2h": {
     "Ni": {
      "w": 20,
-     "l": 15,
+     "l": 16,
      "t": 0,
-     "games": 35
+     "games": 36
     },
     "Sh": {
      "w": 10,
-     "l": 8,
+     "l": 9,
      "t": 0,
-     "games": 18
+     "games": 19
     },
     "Si": {
      "w": 5,
@@ -6270,10 +6464,10 @@
      "games": 7
     },
     "Su": {
-     "w": 5,
+     "w": 6,
      "l": 0,
      "t": 0,
-     "games": 5
+     "games": 6
     },
     "Ma": {
      "w": 2,
@@ -6329,18 +6523,18 @@
   "Sh": {
    "id": "Sh",
    "name": "Shyam",
-   "games": 19,
-   "scored_games": 19,
+   "games": 20,
+   "scored_games": 20,
    "wins": 7,
-   "win_pct": 36.8,
-   "avg": 91.74,
+   "win_pct": 35.0,
+   "avg": 91.95,
    "best": 104,
    "worst": 77,
    "avg_pos": 2.05,
-   "avg_margin": -3.63,
-   "last5_avg": 94.8,
+   "avg_margin": -3.55,
+   "last5_avg": 94.2,
    "first_date": "2025-12-24",
-   "last_date": "2026-10-19",
+   "last_date": "2026-12-10",
    "series": [
     {
      "no": 1,
@@ -6512,6 +6706,15 @@
      "pos": 1,
      "n": 3,
      "win": true
+    },
+    {
+     "no": 38,
+     "date": "2026-12-10",
+     "approx": false,
+     "score": 96,
+     "pos": 2,
+     "n": 4,
+     "win": false
     }
    ],
    "rolling5": [
@@ -6533,63 +6736,65 @@
     97.4,
     96.0,
     94.2,
-    94.8
+    94.8,
+    94.2
    ],
    "trend_line": [
-    85.53,
-    86.22,
-    86.91,
-    87.6,
-    88.29,
-    88.98,
+    85.76,
+    86.41,
+    87.06,
+    87.71,
+    88.36,
+    89.02,
     89.67,
-    90.36,
-    91.05,
-    91.74,
-    92.43,
-    93.12,
-    93.81,
-    94.49,
-    95.18,
-    95.87,
-    96.56,
-    97.25,
-    97.94
+    90.32,
+    90.97,
+    91.62,
+    92.28,
+    92.93,
+    93.58,
+    94.23,
+    94.88,
+    95.54,
+    96.19,
+    96.84,
+    97.49,
+    98.14
    ],
-   "slope_per10": 6.89,
-   "trend_label": "Improving by ~6.9 points per 10 games",
+   "slope_per10": 6.52,
+   "trend_label": "Improving by ~6.5 points per 10 games",
    "main": true,
    "wildlife_avg": {
-    "bear": 10.79,
-    "elk": 9.32,
-    "salmon": 11.74,
-    "hawk": 12.37,
-    "fox": 10.32
+    "bear": 10.5,
+    "elk": 9.55,
+    "salmon": 12.0,
+    "hawk": 12.65,
+    "fox": 10.05
    },
    "habitat_avg": {
-    "mountain": 6.26,
-    "forest": 7.32,
-    "prairie": 6.74,
-    "wetland": 8.63,
-    "river": 6.79
+    "mountain": 6.15,
+    "forest": 7.2,
+    "prairie": 7.0,
+    "wetland": 8.8,
+    "river": 6.6
    },
    "wildlife_edge": {
-    "bear": -0.06,
-    "elk": -2.09,
-    "salmon": 0.55,
-    "hawk": 0.26,
-    "fox": 1.11
+    "bear": -0.4,
+    "elk": -1.94,
+    "salmon": 0.77,
+    "hawk": 0.59,
+    "fox": 0.82
    },
    "habitat_edge": {
-    "mountain": -0.54,
-    "forest": 0.24,
-    "prairie": -0.37,
-    "wetland": 1.53,
-    "river": -0.17
+    "mountain": -0.66,
+    "forest": 0.09,
+    "prairie": -0.15,
+    "wetland": 1.73,
+    "river": -0.34
    },
-   "avg_w_sub": 54.53,
-   "avg_h_sub": 35.74,
-   "avg_nature": 1.47,
+   "avg_w_sub": 54.75,
+   "avg_h_sub": 35.75,
+   "avg_nature": 1.45,
    "top_animals": [
     "hawk",
     "salmon"
@@ -6599,16 +6804,16 @@
    "signature_habitat": "wetland",
    "h2h": {
     "Ph": {
-     "w": 8,
+     "w": 9,
      "l": 10,
      "t": 0,
-     "games": 18
+     "games": 19
     },
     "Ni": {
      "w": 9,
-     "l": 8,
+     "l": 9,
      "t": 1,
-     "games": 18
+     "games": 19
     },
     "Si": {
      "w": 2,
@@ -6645,6 +6850,12 @@
      "l": 0,
      "t": 0,
      "games": 1
+    },
+    "Su": {
+     "w": 1,
+     "l": 0,
+     "t": 0,
+     "games": 1
     }
    },
    "best_game": {
@@ -6664,18 +6875,18 @@
   "Ni": {
    "id": "Ni",
    "name": "Nimi",
-   "games": 36,
-   "scored_games": 36,
-   "wins": 10,
-   "win_pct": 27.8,
-   "avg": 92.83,
+   "games": 37,
+   "scored_games": 37,
+   "wins": 11,
+   "win_pct": 29.7,
+   "avg": 92.97,
    "best": 105,
    "worst": 75,
-   "avg_pos": 2.03,
-   "avg_margin": -2.58,
-   "last5_avg": 92.8,
+   "avg_pos": 2.0,
+   "avg_margin": -2.46,
+   "last5_avg": 94.2,
    "first_date": "2025-12-24",
-   "last_date": "2026-12-05",
+   "last_date": "2026-12-10",
    "series": [
     {
      "no": 1,
@@ -7000,6 +7211,15 @@
      "pos": 2,
      "n": 4,
      "win": false
+    },
+    {
+     "no": 38,
+     "date": "2026-12-10",
+     "approx": false,
+     "score": 98,
+     "pos": 1,
+     "n": 4,
+     "win": true
     }
    ],
    "rolling5": [
@@ -7038,99 +7258,101 @@
     93.6,
     92.8,
     93.0,
-    92.8
+    92.8,
+    94.2
    ],
    "trend_line": [
-    90.41,
-    90.54,
-    90.68,
-    90.82,
-    90.96,
-    91.1,
-    91.24,
-    91.38,
-    91.52,
-    91.65,
-    91.79,
-    91.93,
+    90.28,
+    90.43,
+    90.58,
+    90.73,
+    90.88,
+    91.03,
+    91.17,
+    91.32,
+    91.47,
+    91.62,
+    91.77,
+    91.92,
     92.07,
-    92.21,
-    92.35,
-    92.49,
-    92.63,
-    92.76,
-    92.9,
-    93.04,
-    93.18,
-    93.32,
-    93.46,
-    93.6,
-    93.74,
+    92.22,
+    92.37,
+    92.52,
+    92.67,
+    92.82,
+    92.97,
+    93.12,
+    93.27,
+    93.42,
+    93.57,
+    93.72,
     93.87,
-    94.01,
-    94.15,
-    94.29,
-    94.43,
-    94.57,
-    94.71,
-    94.85,
-    94.98,
-    95.12,
-    95.26
+    94.02,
+    94.17,
+    94.32,
+    94.47,
+    94.62,
+    94.77,
+    94.92,
+    95.07,
+    95.22,
+    95.37,
+    95.52,
+    95.67
    ],
-   "slope_per10": 1.39,
-   "trend_label": "Steady (about +1.4 points per 10 games)",
+   "slope_per10": 1.5,
+   "trend_label": "Steady (about +1.5 points per 10 games)",
    "main": true,
    "wildlife_avg": {
-    "bear": 11.89,
-    "elk": 12.39,
-    "salmon": 11.31,
-    "hawk": 12.14,
-    "fox": 8.69
+    "bear": 11.92,
+    "elk": 12.35,
+    "salmon": 11.49,
+    "hawk": 11.89,
+    "fox": 8.95
    },
    "habitat_avg": {
-    "mountain": 6.77,
-    "forest": 7.14,
-    "prairie": 7.06,
-    "wetland": 6.69,
-    "river": 6.81
+    "mountain": 6.81,
+    "forest": 7.3,
+    "prairie": 7.03,
+    "wetland": 6.62,
+    "river": 6.7
    },
    "wildlife_edge": {
-    "bear": 1.04,
-    "elk": 0.98,
-    "salmon": 0.12,
-    "hawk": 0.03,
-    "fox": -0.52
+    "bear": 1.02,
+    "elk": 0.86,
+    "salmon": 0.26,
+    "hawk": -0.17,
+    "fox": -0.28
    },
    "habitat_edge": {
-    "mountain": -0.03,
-    "forest": 0.06,
-    "prairie": -0.05,
-    "wetland": -0.41,
-    "river": -0.15
+    "mountain": 0.0,
+    "forest": 0.19,
+    "prairie": -0.12,
+    "wetland": -0.45,
+    "river": -0.24
    },
-   "avg_w_sub": 56.42,
-   "avg_h_sub": 34.5,
-   "avg_nature": 1.92,
+   "avg_w_sub": 56.59,
+   "avg_h_sub": 34.49,
+   "avg_nature": 1.89,
    "top_animals": [
     "elk",
-    "hawk"
+    "bear"
    ],
    "top_habitat": "forest",
    "signature_animal": "bear",
    "signature_habitat": "forest",
    "h2h": {
     "Ph": {
-     "w": 15,
+     "w": 16,
      "l": 20,
      "t": 0,
-     "games": 35
+     "games": 36
     },
     "Sh": {
-     "w": 8,
+     "w": 9,
      "l": 9,
      "t": 1,
-     "games": 18
+     "games": 19
     },
     "Si": {
      "w": 4,
@@ -7145,10 +7367,10 @@
      "games": 7
     },
     "Su": {
-     "w": 4,
+     "w": 5,
      "l": 1,
      "t": 0,
-     "games": 5
+     "games": 6
     },
     "Ma": {
      "w": 3,
@@ -7327,18 +7549,18 @@
     "river": 6.56
    },
    "wildlife_edge": {
-    "bear": 0.48,
-    "elk": 0.59,
-    "salmon": -1.75,
-    "hawk": -0.89,
-    "fox": 1.35
+    "bear": 0.43,
+    "elk": 0.51,
+    "salmon": -1.79,
+    "hawk": -0.84,
+    "fox": 1.33
    },
    "habitat_edge": {
-    "mountain": -0.02,
-    "forest": 0.03,
-    "prairie": -0.22,
-    "wetland": 0.79,
-    "river": -0.4
+    "mountain": -0.03,
+    "forest": 0.0,
+    "prairie": -0.26,
+    "wetland": 0.82,
+    "river": -0.38
    },
    "avg_w_sub": 54.33,
    "avg_h_sub": 35.22,
@@ -7480,18 +7702,18 @@
     "river": 5.75
    },
    "wildlife_edge": {
-    "bear": 1.15,
-    "elk": -3.41,
-    "salmon": 1.31,
-    "hawk": -2.86,
-    "fox": -1.46
+    "bear": 1.1,
+    "elk": -3.49,
+    "salmon": 1.27,
+    "hawk": -2.81,
+    "fox": -1.48
    },
    "habitat_edge": {
-    "mountain": -0.05,
-    "forest": -0.58,
-    "prairie": -0.86,
-    "wetland": -0.85,
-    "river": -1.21
+    "mountain": -0.06,
+    "forest": -0.61,
+    "prairie": -0.9,
+    "wetland": -0.82,
+    "river": -1.19
    },
    "avg_w_sub": 49.5,
    "avg_h_sub": 31.5,
@@ -7606,18 +7828,18 @@
     "river": 5.5
    },
    "wildlife_edge": {
-    "bear": -8.85,
-    "elk": 0.59,
-    "salmon": 2.81,
-    "hawk": -3.61,
-    "fox": 2.29
+    "bear": -8.9,
+    "elk": 0.51,
+    "salmon": 2.77,
+    "hawk": -3.56,
+    "fox": 2.27
    },
    "habitat_edge": {
-    "mountain": 0.7,
-    "forest": -0.08,
-    "prairie": -3.11,
-    "wetland": -1.1,
-    "river": -1.46
+    "mountain": 0.69,
+    "forest": -0.11,
+    "prairie": -3.15,
+    "wetland": -1.07,
+    "river": -1.44
    },
    "avg_w_sub": 48.0,
    "avg_h_sub": 30.0,
@@ -7713,18 +7935,18 @@
     "river": 6.0
    },
    "wildlife_edge": {
-    "bear": -0.85,
-    "elk": 6.59,
-    "salmon": 2.81,
-    "hawk": -12.11,
-    "fox": 2.79
+    "bear": -0.9,
+    "elk": 6.51,
+    "salmon": 2.77,
+    "hawk": -12.06,
+    "fox": 2.77
    },
    "habitat_edge": {
-    "mountain": -4.8,
-    "forest": -1.08,
-    "prairie": 2.89,
-    "wetland": -2.1,
-    "river": -0.96
+    "mountain": -4.81,
+    "forest": -1.11,
+    "prairie": 2.85,
+    "wetland": -2.07,
+    "river": -0.94
    },
    "avg_w_sub": 54.0,
    "avg_h_sub": 29.0,
@@ -7820,18 +8042,18 @@
     "river": 4.0
    },
    "wildlife_edge": {
-    "bear": -8.85,
-    "elk": 8.59,
-    "salmon": -7.19,
-    "hawk": 15.89,
-    "fox": -5.21
+    "bear": -8.9,
+    "elk": 8.51,
+    "salmon": -7.23,
+    "hawk": 15.94,
+    "fox": -5.23
    },
    "habitat_edge": {
-    "mountain": 1.2,
-    "forest": -3.08,
-    "prairie": 2.89,
-    "wetland": -5.1,
-    "river": -2.96
+    "mountain": 1.19,
+    "forest": -3.11,
+    "prairie": 2.85,
+    "wetland": -5.07,
+    "river": -2.94
    },
    "avg_w_sub": 58.0,
    "avg_h_sub": 28.0,
@@ -7880,18 +8102,18 @@
   "Su": {
    "id": "Su",
    "name": "Sunita",
-   "games": 5,
-   "scored_games": 5,
+   "games": 6,
+   "scored_games": 6,
    "wins": 0,
    "win_pct": 0.0,
-   "avg": 91.4,
+   "avg": 91.5,
    "best": 93,
    "worst": 89,
-   "avg_pos": 3.0,
-   "avg_margin": -9.6,
+   "avg_pos": 3.17,
+   "avg_margin": -9.0,
    "last5_avg": 91.4,
    "first_date": "2026-06-22",
-   "last_date": "2026-12-05",
+   "last_date": "2026-12-10",
    "series": [
     {
      "no": 23,
@@ -7937,6 +8159,15 @@
      "pos": 3,
      "n": 4,
      "win": false
+    },
+    {
+     "no": 38,
+     "date": "2026-12-10",
+     "approx": false,
+     "score": 92,
+     "pos": 4,
+     "n": 4,
+     "win": false
     }
    ],
    "rolling5": [
@@ -7944,68 +8175,70 @@
     90.5,
     90.67,
     91.0,
+    91.4,
     91.4
    ],
    "trend_line": [
-    90.4,
-    90.9,
-    91.4,
-    91.9,
-    92.4
+    90.57,
+    90.94,
+    91.31,
+    91.69,
+    92.06,
+    92.43
    ],
-   "slope_per10": 5.0,
-   "trend_label": "Improving by ~5.0 points per 10 games",
+   "slope_per10": 3.71,
+   "trend_label": "Improving by ~3.7 points per 10 games",
    "main": true,
    "wildlife_avg": {
-    "bear": 13.4,
-    "elk": 9.8,
-    "salmon": 13.8,
-    "hawk": 13.6,
-    "fox": 7.2
+    "bear": 13.33,
+    "elk": 11.17,
+    "salmon": 13.33,
+    "hawk": 11.83,
+    "fox": 7.33
    },
    "habitat_avg": {
-    "mountain": 7.2,
-    "forest": 5.2,
-    "prairie": 6.8,
-    "wetland": 6.2,
-    "river": 6.6
+    "mountain": 8.0,
+    "forest": 5.5,
+    "prairie": 6.67,
+    "wetland": 5.5,
+    "river": 7.5
    },
    "wildlife_edge": {
-    "bear": 2.55,
-    "elk": -1.61,
-    "salmon": 2.61,
-    "hawk": 1.49,
-    "fox": -2.01
+    "bear": 2.43,
+    "elk": -0.32,
+    "salmon": 2.1,
+    "hawk": -0.23,
+    "fox": -1.9
    },
    "habitat_edge": {
-    "mountain": 0.4,
-    "forest": -1.88,
-    "prairie": -0.31,
-    "wetland": -0.9,
-    "river": -0.36
+    "mountain": 1.19,
+    "forest": -1.61,
+    "prairie": -0.48,
+    "wetland": -1.57,
+    "river": 0.56
    },
-   "avg_w_sub": 57.8,
-   "avg_h_sub": 32.0,
-   "avg_nature": 1.6,
+   "avg_w_sub": 57.0,
+   "avg_h_sub": 33.17,
+   "avg_nature": 1.33,
    "top_animals": [
-    "salmon",
-    "hawk"
+    "bear",
+    "salmon"
    ],
    "top_habitat": "mountain",
-   "signature_animal": "salmon",
+   "signature_animal": "bear",
    "signature_habitat": "mountain",
    "h2h": {
     "Ph": {
      "w": 0,
-     "l": 5,
+     "l": 6,
      "t": 0,
-     "games": 5
+     "games": 6
     },
     "Ni": {
      "w": 1,
-     "l": 4,
+     "l": 5,
      "t": 0,
-     "games": 5
+     "games": 6
     },
     "Ri": {
      "w": 3,
@@ -8014,6 +8247,12 @@
      "games": 3
     },
     "Si": {
+     "w": 0,
+     "l": 1,
+     "t": 0,
+     "games": 1
+    },
+    "Sh": {
      "w": 0,
      "l": 1,
      "t": 0,
@@ -8150,18 +8389,18 @@
     "river": 7.0
    },
    "wildlife_edge": {
-    "bear": -1.99,
-    "elk": -0.41,
-    "salmon": 1.38,
-    "hawk": -0.97,
-    "fox": 0.65
+    "bear": -2.04,
+    "elk": -0.49,
+    "salmon": 1.34,
+    "hawk": -0.92,
+    "fox": 0.63
    },
    "habitat_edge": {
-    "mountain": -1.09,
-    "forest": 0.21,
-    "prairie": -2.25,
-    "wetland": 1.19,
-    "river": 0.04
+    "mountain": -1.1,
+    "forest": 0.18,
+    "prairie": -2.29,
+    "wetland": 1.22,
+    "river": 0.06
    },
    "avg_w_sub": 53.43,
    "avg_h_sub": 33.14,
@@ -8263,18 +8502,18 @@
     "river": 6.0
    },
    "wildlife_edge": {
-    "bear": -0.85,
-    "elk": -5.41,
-    "salmon": -0.19,
-    "hawk": -1.11,
-    "fox": 0.79
+    "bear": -0.9,
+    "elk": -5.49,
+    "salmon": -0.23,
+    "hawk": -1.06,
+    "fox": 0.77
    },
    "habitat_edge": {
-    "mountain": -1.8,
-    "forest": -3.08,
-    "prairie": 4.89,
-    "wetland": -2.1,
-    "river": -0.96
+    "mountain": -1.81,
+    "forest": -3.11,
+    "prairie": 4.85,
+    "wetland": -2.07,
+    "river": -0.94
    },
    "avg_w_sub": 48.0,
    "avg_h_sub": 32.0,
@@ -8376,18 +8615,18 @@
     "river": 11.0
    },
    "wildlife_edge": {
-    "bear": -0.85,
-    "elk": -5.41,
-    "salmon": -0.19,
-    "hawk": -7.11,
-    "fox": 0.79
+    "bear": -0.9,
+    "elk": -5.49,
+    "salmon": -0.23,
+    "hawk": -7.06,
+    "fox": 0.77
    },
    "habitat_edge": {
-    "mountain": -1.8,
-    "forest": -3.08,
-    "prairie": 1.89,
-    "wetland": -2.1,
-    "river": 4.04
+    "mountain": -1.81,
+    "forest": -3.11,
+    "prairie": 1.85,
+    "wetland": -2.07,
+    "river": 4.06
    },
    "avg_w_sub": 42.0,
    "avg_h_sub": 34.0,
@@ -8489,13 +8728,13 @@
    },
    {
     "month": "2026-12",
-    "avg": 97.0,
-    "games": 1
+    "avg": 97.5,
+    "games": 2
    }
   ],
   "win_score_halves": {
-   "first_n": 18,
-   "first_avg": 97.5,
+   "first_n": 19,
+   "first_avg": 97.53,
    "second_n": 19,
    "second_avg": 97.05
   },
@@ -8684,130 +8923,135 @@
     "no": 37,
     "date": "2026-12-05",
     "score": 97
+   },
+   {
+    "no": 38,
+    "date": "2026-12-10",
+    "score": 98
    }
   ],
-  "win_score_slope_per10": 0.05,
-  "avg_score_slope_per10": 0.81,
+  "win_score_slope_per10": 0.07,
+  "avg_score_slope_per10": 0.87,
   "categories": [
    {
     "cat": "bear",
     "kind": "wildlife",
-    "win_avg": 11.14,
-    "rest_avg": 10.64,
-    "diff": 0.5,
+    "win_avg": 11.18,
+    "rest_avg": 10.69,
+    "diff": 0.49,
     "corr_total": 0.32,
     "zeros": 2,
-    "n": 121,
+    "n": 125,
     "max": 27
    },
    {
     "cat": "elk",
     "kind": "wildlife",
-    "win_avg": 12.57,
-    "rest_avg": 10.99,
-    "diff": 1.58,
+    "win_avg": 12.53,
+    "rest_avg": 11.13,
+    "diff": 1.4,
     "corr_total": 0.17,
     "zeros": 1,
-    "n": 121,
+    "n": 125,
     "max": 29
    },
    {
     "cat": "salmon",
     "kind": "wildlife",
-    "win_avg": 12.65,
+    "win_avg": 12.79,
     "rest_avg": 10.54,
-    "diff": 2.11,
-    "corr_total": 0.16,
+    "diff": 2.25,
+    "corr_total": 0.17,
     "zeros": 8,
-    "n": 121,
+    "n": 125,
     "max": 25
    },
    {
     "cat": "hawk",
     "kind": "wildlife",
-    "win_avg": 12.08,
-    "rest_avg": 12.11,
-    "diff": -0.03,
+    "win_avg": 11.84,
+    "rest_avg": 12.14,
+    "diff": -0.3,
     "corr_total": 0.14,
     "zeros": 3,
-    "n": 121,
+    "n": 125,
     "max": 29
    },
    {
     "cat": "fox",
     "kind": "wildlife",
-    "win_avg": 9.08,
-    "rest_avg": 9.29,
-    "diff": -0.21,
-    "corr_total": 0.1,
+    "win_avg": 9.32,
+    "rest_avg": 9.21,
+    "diff": 0.11,
+    "corr_total": 0.11,
     "zeros": 1,
-    "n": 121,
+    "n": 125,
     "max": 20
    },
    {
     "cat": "mountain",
     "kind": "habitat",
-    "win_avg": 6.47,
-    "rest_avg": 6.96,
-    "diff": -0.49,
-    "corr_total": 0.06,
+    "win_avg": 6.51,
+    "rest_avg": 6.95,
+    "diff": -0.44,
+    "corr_total": 0.05,
     "zeros": 0,
-    "n": 120,
+    "n": 124,
     "max": 14
    },
    {
     "cat": "forest",
     "kind": "habitat",
-    "win_avg": 7.7,
-    "rest_avg": 6.76,
-    "diff": 0.94,
-    "corr_total": 0.18,
+    "win_avg": 7.84,
+    "rest_avg": 6.75,
+    "diff": 1.09,
+    "corr_total": 0.19,
     "zeros": 0,
-    "n": 121,
+    "n": 125,
     "max": 14
    },
    {
     "cat": "prairie",
     "kind": "habitat",
-    "win_avg": 7.49,
-    "rest_avg": 6.95,
-    "diff": 0.54,
+    "win_avg": 7.45,
+    "rest_avg": 7.02,
+    "diff": 0.43,
     "corr_total": 0.17,
     "zeros": 0,
-    "n": 121,
+    "n": 125,
     "max": 16
    },
    {
     "cat": "wetland",
     "kind": "habitat",
-    "win_avg": 7.97,
-    "rest_avg": 6.69,
-    "diff": 1.28,
-    "corr_total": 0.16,
+    "win_avg": 7.87,
+    "rest_avg": 6.7,
+    "diff": 1.17,
+    "corr_total": 0.15,
     "zeros": 0,
-    "n": 121,
+    "n": 125,
     "max": 16
    },
    {
     "cat": "river",
     "kind": "habitat",
-    "win_avg": 7.73,
-    "rest_avg": 6.65,
-    "diff": 1.08,
-    "corr_total": 0.18,
+    "win_avg": 7.61,
+    "rest_avg": 6.68,
+    "diff": 0.93,
+    "corr_total": 0.16,
     "zeros": 0,
-    "n": 121,
+    "n": 125,
     "max": 14
    },
    {
     "cat": "nature",
     "kind": "nature",
-    "win_avg": 2.32,
-    "rest_avg": 1.37,
-    "diff": 0.95,
-    "corr_total": 0.17,
-    "zeros": 48,
-    "n": 121,
+    "win_avg": 2.29,
+    "rest_avg": 1.33,
+    "diff": 0.96,
+    "corr_total": 0.16,
+    "zeros": 50,
+    "n": 125,
     "max": 8
    }
   ],
@@ -8826,9 +9070,9 @@
    },
    {
     "n": 4,
-    "games": 14,
-    "avg_score": 93.22,
-    "avg_win": 99.5
+    "games": 15,
+    "avg_score": 93.36,
+    "avg_win": 99.4
    },
    {
     "n": 5,
@@ -8968,25 +9212,25 @@
    {
     "a": "Ni",
     "b": "Ph",
-    "games": 35,
-    "a_wins": 15,
+    "games": 36,
+    "a_wins": 16,
     "b_wins": 20,
     "ties": 0
    },
    {
     "a": "Ni",
     "b": "Sh",
-    "games": 18,
-    "a_wins": 8,
+    "games": 19,
+    "a_wins": 9,
     "b_wins": 9,
     "ties": 1
    },
    {
     "a": "Ph",
     "b": "Sh",
-    "games": 18,
+    "games": 19,
     "a_wins": 10,
-    "b_wins": 8,
+    "b_wins": 9,
     "ties": 0
    },
    {
@@ -9015,26 +9259,26 @@
    }
   ],
   "composition": {
-   "wildlife": 54.75,
-   "habitat": 35.07,
-   "nature": 1.66,
-   "total": 91.57
+   "wildlife": 54.89,
+   "habitat": 35.1,
+   "nature": 1.62,
+   "total": 91.69
   },
   "wins_table": [
    {
     "player": "Ph",
     "wins": 17,
-    "games": 36
+    "games": 37
    },
    {
     "player": "Ni",
-    "wins": 10,
-    "games": 36
+    "wins": 11,
+    "games": 37
    },
    {
     "player": "Sh",
     "wins": 7,
-    "games": 19
+    "games": 20
    },
    {
     "player": "Si",
@@ -9048,11 +9292,11 @@
    }
   ],
   "tiebreaks": 3,
-  "n_games": 37,
-  "n_rows": 122,
+  "n_games": 38,
+  "n_rows": 126,
   "date_range": [
    "2025-12-24",
-   "2026-12-05"
+   "2026-12-10"
   ],
   "streaks": {
    "Ph": 3,
