@@ -54,7 +54,7 @@ document.title=`${NAME(id)} · Catan Stats`;
 document.getElementById('chips').innerHTML=ORDER.map(x=>chip(x, x===id)).join('');
 document.getElementById('title').innerHTML=`${swatchHtml(pieceKey(id))}${esc(NAME(id))}`;
 function joinAnd(xs){ if(xs.length<2) return xs.join(''); if(xs.length===2) return xs.join(' and '); return xs.slice(0,-1).join(', ')+' and '+xs[xs.length-1]; }
-const when=P.games>1?`${P.games} games from ${fmtDate(P.first_date,false)} to ${fmtDate(P.last_date,false)}`:`1 game, on ${fmtDate(P.first_date)}`;
+const when=P.games===1?`1 game, on ${fmtDate(P.first_date)}`:P.first_date===P.last_date?`${P.games} games on ${fmtDate(P.first_date,false)}`:`${P.games} games from ${fmtDate(P.first_date,false)} to ${fmtDate(P.last_date,false)}`;
 document.getElementById('sub').textContent=when+(P.colors.length?`, playing ${joinAnd(P.colors)}.` :'.');
 const lr=P.held.longest_road, la=P.held.largest_army;
 const cards=[['Games',P.games,''],['Wins',P.wins,'first on VP'],['Win %',pct(P.win_pct),''],['Avg VP',fx(P.avg_vp),'per game'],

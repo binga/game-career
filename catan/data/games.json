@@ -55,6 +55,61 @@
           "vp_total": 8
         }
       ]
+    },
+    {
+      "date": "2026-12-13",
+      "photo": "boards/game-2.jpg",
+      "photo_caption": "Final board",
+      "players": [
+        {
+          "id": "Su",
+          "color": "Blue",
+          "settlements": 5,
+          "cities": 1,
+          "roads": 11,
+          "longest_road_length": 8,
+          "longest_road": true,
+          "knights": 1,
+          "largest_army": false,
+          "year_of_plenty": null,
+          "road_building": null,
+          "monopoly": null,
+          "vp_cards": null,
+          "vp_total": 9
+        },
+        {
+          "id": "Ni",
+          "color": "Red",
+          "settlements": 4,
+          "cities": 2,
+          "roads": 8,
+          "longest_road_length": 5,
+          "longest_road": false,
+          "knights": 3,
+          "largest_army": true,
+          "year_of_plenty": null,
+          "road_building": null,
+          "monopoly": null,
+          "vp_cards": null,
+          "vp_total": 10
+        },
+        {
+          "id": "Ph",
+          "color": "White",
+          "settlements": 4,
+          "cities": 2,
+          "roads": 14,
+          "longest_road_length": 6,
+          "longest_road": false,
+          "knights": 2,
+          "largest_army": false,
+          "year_of_plenty": null,
+          "road_building": null,
+          "monopoly": null,
+          "vp_cards": null,
+          "vp_total": 8
+        }
+      ]
     }
   ]
 }
