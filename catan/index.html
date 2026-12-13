@@ -13,7 +13,7 @@
     <th data-k="avg_vp" title="Average final victory points">Avg VP</th>
     <th data-k="best_vp" title="Highest final victory points">Best VP</th>
   </tr></thead><tbody></tbody></table></div>
-  <p class="legend-note">Avg VP is the mean final total. Best VP links to that game. The winner is whoever finished with the most victory points.</p>
+  <p class="legend-note">Avg VP is the mean final total. Best VP links to that game. The winner is whoever finished with the most victory points. Names use each player's piece color.</p>
 
   <h2>🏆 Wins and average VP</h2>
   <div class="card"><div class="chartbox"><canvas id="c"></canvas></div></div>
@@ -51,10 +51,11 @@ const glink=(no,txt)=>`<a href="log.html#game-${no}">${txt}</a>`;
   draw();
   const ids=[...rows].sort((a,b)=>b.wins-a.wins||b.avg_vp-a.avg_vp||a.name.localeCompare(b.name)).map(p=>p.id);
   const maxVp=Math.max(...ids.map(id=>D.players[id].avg_vp));
+  const wins=ids.map(id=>D.players[id].wins);
   new Chart(document.getElementById('c'),{data:{labels:ids.map(NAME),datasets:[
-    {type:'bar',label:'Wins',data:ids.map(id=>D.players[id].wins),backgroundColor:ids.map(id=>COLOR(id)),borderRadius:6,yAxisID:'y'},
-    {type:'bar',label:'Games played',data:ids.map(id=>D.players[id].games),backgroundColor:'rgba(139,94,60,.18)',borderRadius:6,yAxisID:'y'},
-    {type:'line',label:'Average VP',data:ids.map(id=>D.players[id].avg_vp),borderColor:'#d9a441',backgroundColor:'#d9a441',pointRadius:6,yAxisID:'y2'}]},
+    {type:'bar',label:'Wins',data:wins,...pieceBars(ids,wins),yAxisID:'y'},
+    {type:'bar',label:'Games played',data:ids.map(id=>D.players[id].games),backgroundColor:'#e4d2a8',borderColor:'#b7a27a',borderWidth:1,borderRadius:6,yAxisID:'y'},
+    {type:'line',label:'Average VP',data:ids.map(id=>D.players[id].avg_vp),borderColor:RES_COLOR.wheat,backgroundColor:RES_COLOR.wheat,pointRadius:6,pointBorderColor:'#1c2330',pointBorderWidth:1,yAxisID:'y2'}]},
     options:{scales:{y:{beginAtZero:true,ticks:{precision:0},title:{display:true,text:'Games'}},y2:{position:'right',suggestedMin:0,suggestedMax:Math.max(12,Math.ceil(maxVp+1)),grid:{drawOnChartArea:false},title:{display:true,text:'Avg VP'}}}}});
 }
 {
@@ -70,10 +71,10 @@ const glink=(no,txt)=>`<a href="log.html#game-${no}">${txt}</a>`;
     recordCard('Most knights played', I.most_knights),
   ].join('');
   document.querySelector('#riv tbody').innerHTML=I.rivalries.map(r=>{const lead=r.a_wins===r.b_wins?'even':(r.a_wins>r.b_wins?r.a:r.b);
-    return `<tr><td>${plink(r.a)} vs ${plink(r.b)}</td><td>${r.games}</td><td>${r.a_wins}–${r.b_wins}${r.ties?`–${r.ties}`:''} ${lead==='even'?'<span class="pill">even</span>':`<span class="pill green">${esc(NAME(lead))} leads</span>`}</td></tr>`;}).join('');
+    return `<tr><td>${plink(r.a)} vs ${plink(r.b)}</td><td>${r.games}</td><td>${r.a_wins}–${r.b_wins}${r.ties?`–${r.ties}`:''} ${lead==='even'?'<span class="pill">even</span>':`${badge(lead)} leads`}</td></tr>`;}).join('');
   const cp=I.composition;
   const skipped=cp.skipped?` ${cp.skipped} other scoresheet${cp.skipped===1?' is':'s are'} missing part of the split, so ${cp.skipped===1?'it is':'they are'} left out.`:''
   document.getElementById('comptxt').innerHTML=`Across ${cp.sheets} scoresheet${cp.sheets===1?'':'s'}, <b>${cp.total}</b> VP ${cp.total===1?'was':'were'} scored: <b>${cp.building}</b> from buildings, <b>${cp.longest_road}</b> from Longest Road, <b>${cp.largest_army}</b> from Largest Army and <b>${cp.vp_cards}</b> from victory point cards.${skipped}`;
-  new Chart(document.getElementById('comp'),{type:'doughnut',data:{labels:['Buildings','Longest Road','Largest Army','VP cards'],datasets:[{data:[cp.building,cp.longest_road,cp.largest_army,cp.vp_cards],backgroundColor:['#6b8f4e','#8b5e3c','#3f7f9a','#d9a441'],borderColor:'#fffaf0',borderWidth:3}]},options:{plugins:{legend:{position:'bottom'}}}});
+  new Chart(document.getElementById('comp'),{type:'doughnut',data:{labels:['Buildings · wheat','Longest Road · lumber','Largest Army · ore','VP cards · wheat'],datasets:[{data:[cp.building,cp.longest_road,cp.largest_army,cp.vp_cards],backgroundColor:[RES_COLOR.wheat,RES_COLOR.lumber,RES_COLOR.ore,RES_COLOR.wheat],borderColor:'#fbf6ea',borderWidth:3}]},options:{plugins:{legend:{position:'bottom'}}}});
 }
 </script></body></html>
