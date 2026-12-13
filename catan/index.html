@@ -35,9 +35,10 @@ const I=D.insights;
 const glink=(no,txt)=>`<a href="log.html#game-${no}">${txt}</a>`;
 {
   const n=I.n_games, [a,b]=I.date_range;
+  const span = a===b ? fmtDate(a,false) : `${fmtDate(a,false)} to ${fmtDate(b,false)}`;
   document.getElementById('lede').textContent = n===1
     ? `One game so far, on ${fmtDate(a)}. Tap a column to sort, tap a name for that player's page.`
-    : `${n} games, ${fmtDate(a,false)} to ${fmtDate(b,false)}. Tap a column to sort, tap a name for that player's page.`;
+    : `${n} games, ${span}. Tap a column to sort, tap a name for that player's page.`;
   const rows=Object.values(D.players).map(p=>({...p,name:NAME(p.id)}));
   let sortK='wins', asc=false;
   const tb=document.querySelector('#lb tbody');
