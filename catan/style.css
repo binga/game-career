@@ -1,0 +1,17 @@
+/* Catan pages use ../style.css. This file only adds the scorecard, piece colors and NA. */
+a.game-no{color:var(--paper);text-decoration:none}
+th.win-col{background:#fbf0d2}
+.piece{font-size:.72rem;font-weight:700;color:var(--forest);margin-top:2px;white-space:nowrap}
+.swatch{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;border:1px solid rgba(42,42,36,.45);margin-right:4px;vertical-align:-1px}
+.na{font-weight:800;color:#8a5a12;border-bottom:1px dotted #8a5a12;cursor:help}
+tr.total .na{color:var(--gold);border-color:var(--gold)}
+.board{margin:12px 0 0}
+.board img{display:block;width:100%;max-height:640px;object-fit:contain;background:#e7eef2;border-radius:12px;border:1px solid var(--line)}
+.board figcaption{color:var(--muted);font-size:.8rem;margin-top:6px}
+.tablewrap th:first-child,.tablewrap td:first-child{position:sticky;left:0;z-index:1}
+.tablewrap thead th:first-child{z-index:3;background:#efe6cf}
+.tablewrap tbody td:first-child{background:var(--paper)}
+tr.sub td:first-child{background:#f4ecd8}
+tr.total td:first-child{background:var(--forest)}
+.catan-heads{grid-template-columns:repeat(4,1fr)}
+@media (max-width:820px){.catan-heads{grid-template-columns:repeat(2,1fr)}}

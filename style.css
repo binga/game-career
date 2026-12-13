@@ -20,6 +20,10 @@ nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 nav.main a{color:var(--cream);text-decoration:none;padding:6px 12px;border-radius:999px;font-weight:700;font-size:.95rem;opacity:.9}
 nav.main a:hover{background:rgba(255,255,255,.12)}
 nav.main a.active{background:var(--gold);color:var(--forest);opacity:1}
+nav.games{display:flex;gap:4px;align-items:center;flex:0 0 auto}
+nav.games a{color:var(--cream);text-decoration:none;padding:3px 10px;border-radius:999px;font-weight:800;font-size:.82rem;letter-spacing:.2px;opacity:.85;border:1px solid rgba(255,250,240,.38)}
+nav.games a:hover{background:rgba(255,255,255,.12);opacity:1}
+nav.games a.active{background:var(--gold);color:var(--forest);opacity:1;border-color:var(--gold)}
 main{max-width:1100px;margin:0 auto;padding:22px 18px 40px}
 h1{font-size:1.9rem;margin:.2em 0 .1em;color:var(--forest)}
 h2{color:var(--forest);font-size:1.3rem;margin:1.6em 0 .6em;display:flex;align-items:center;gap:8px}
@@ -111,6 +115,7 @@ footer{max-width:1100px;margin:0 auto;padding:18px;color:var(--muted);font-size:
   .bar{padding:8px 12px;gap:8px}
   nav.main{margin-left:0;width:100%;justify-content:space-between}
   nav.main a{padding:5px 9px;font-size:.88rem}
+  nav.games a{padding:3px 8px;font-size:.78rem}
   main{padding:16px 12px 30px}
   .month{top:92px}
   .game-meta{margin-left:0;width:100%}

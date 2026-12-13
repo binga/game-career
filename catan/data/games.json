@@ -1,0 +1,60 @@
+{
+  "_comment": "One object in games is one Catan session. Player ids are the initials in data/players.json (Ni is Nimi). null means not recorded: the site shows NA and does not treat it as 0. vp_total must equal settlements + 2*cities + Longest Road (2 if held, else 0) + Largest Army (2 if held, else 0) + vp_cards. After editing, run: python3 make_site_data.py",
+  "games": [
+    {
+      "date": "2026-12-13",
+      "photo": "boards/game-1.jpg",
+      "photo_caption": "Final board",
+      "players": [
+        {
+          "id": "Su",
+          "color": "Blue",
+          "settlements": 4,
+          "cities": 2,
+          "roads": 13,
+          "longest_road_length": 10,
+          "longest_road": true,
+          "knights": 0,
+          "largest_army": false,
+          "year_of_plenty": 0,
+          "road_building": null,
+          "monopoly": 0,
+          "vp_cards": 0,
+          "vp_total": 10
+        },
+        {
+          "id": "Ni",
+          "color": "Red",
+          "settlements": 4,
+          "cities": 1,
+          "roads": 10,
+          "longest_road_length": 9,
+          "longest_road": false,
+          "knights": 1,
+          "largest_army": false,
+          "year_of_plenty": 0,
+          "road_building": null,
+          "monopoly": 1,
+          "vp_cards": 1,
+          "vp_total": 7
+        },
+        {
+          "id": "Ph",
+          "color": "White",
+          "settlements": 3,
+          "cities": 2,
+          "roads": 5,
+          "longest_road_length": 2,
+          "longest_road": false,
+          "knights": 2,
+          "largest_army": false,
+          "year_of_plenty": 1,
+          "road_building": null,
+          "monopoly": 0,
+          "vp_cards": 1,
+          "vp_total": 8
+        }
+      ]
+    }
+  ]
+}

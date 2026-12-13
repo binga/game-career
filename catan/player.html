@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Player · Catan Stats</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+</head><body>
+<main>
+  <div class="chips" id="chips"></div>
+  <h1 id="title"></h1>
+  <p class="lede" id="sub"></p>
+  <div class="grid stats" id="cards"></div>
+
+  <h2>📈 VP in every game</h2>
+  <div class="card">
+    <div id="trend"></div>
+    <div class="chartbox"><canvas id="line"></canvas></div>
+    <p class="legend-note">Games in date order. Gold dots are wins.</p>
+  </div>
+
+  <h2>📊 Category averages</h2>
+  <p class="lede" id="catnote"></p>
+  <div class="grid g2">
+    <div class="card"><h3>On the board</h3><div class="chartbox sm"><canvas id="board"></canvas></div></div>
+    <div class="card"><h3>Cards</h3><div class="chartbox sm"><canvas id="cardsChart"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="tablewrap"><table id="cats"><thead><tr>
+    <th>Category</th><th>Avg</th><th>Best</th><th>Games</th><th>vs group</th>
+  </tr></thead><tbody></tbody></table></div>
+  <p class="legend-note" id="catfoot"></p></div>
+
+  <h2>🏅 Longest Road and Largest Army</h2>
+  <p class="lede">How often this player held the card, out of the games where that was recorded. The table rate is the share of every scoresheet.</p>
+  <div class="card"><div class="tablewrap"><table id="held"><thead><tr>
+    <th>Card</th><th>Held</th><th>Recorded games</th><th>How often</th><th>Table</th>
+  </tr></thead><tbody></tbody></table></div></div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>⚔️ Head-to-head</h3><p class="muted" style="font-size:.85rem;margin:0 0 6px">Who finished higher in games you both played.</p>
+      <div class="tablewrap"><table id="h2h"><thead><tr><th>Opponent</th><th>Games</th><th>Won</th><th>Lost</th><th>Tied</th><th>Record</th></tr></thead><tbody></tbody></table></div></div>
+    <div class="card" id="bestcard"></div>
+  </div>
+</main>
+<script src="../vendor/chart.umd.min.js"></script><script src="data.js"></script><script src="common.js"></script>
+<script>
+renderChrome('player');
+let id=new URLSearchParams(location.search).get('p'); if(!D.players[id]) id=ORDER[0];
+const P=D.players[id], c=COLOR(id);
+document.title=`${NAME(id)} · Catan Stats`;
+document.getElementById('chips').innerHTML=ORDER.map(x=>`<a class="chip ${x===id?'active':''}" href="?p=${encodeURIComponent(x)}">${esc(NAME(x))}</a>`).join('');
+document.getElementById('title').innerHTML=`<span style="color:${c}">●</span> ${esc(NAME(id))}`;
+function joinAnd(xs){ if(xs.length<2) return xs.join(''); if(xs.length===2) return xs.join(' and '); return xs.slice(0,-1).join(', ')+' and '+xs[xs.length-1]; }
+const when=P.games>1?`${P.games} games from ${fmtDate(P.first_date,false)} to ${fmtDate(P.last_date,false)}`:`1 game, on ${fmtDate(P.first_date)}`;
+document.getElementById('sub').textContent=when+(P.colors.length?`, playing ${joinAnd(P.colors)}.` :'.');
+const lr=P.held.longest_road, la=P.held.largest_army;
+const cards=[['Games',P.games,''],['Wins',P.wins,'first on VP'],['Win %',pct(P.win_pct),''],['Avg VP',fx(P.avg_vp),'per game'],
+  ['Best VP', P.best_game?`<a href="log.html#game-${P.best_game.no}">${P.best_vp}</a>`:num(P.best_vp), P.best_game?`game #${P.best_game.no}`:''],
+  ['Longest Road', lr.known?`${lr.held}/${lr.known}`:na(), lr.known?pct(lr.pct)+' of recorded games':'not recorded'],
+  ['Largest Army', la.known?`${la.held}/${la.known}`:na(), la.known?pct(la.pct)+' of recorded games':'not recorded'],
+  ['VP cards', fx(P.avg.vp_cards), 'average held']];
+document.getElementById('cards').innerHTML=cards.map(([k,v,s])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+
+const few=P.games<5;
+document.getElementById('trend').innerHTML=`<span class="trend ${few?'flat':''}">${few?'→':'↗'} ${P.games===1?'Only 1 game, too few for a trend':few?`Only ${P.games} games, too few for a trend`:'VP by game'}</span>`;
+const S=P.series;
+new Chart(document.getElementById('line'),{type:'line',data:{labels:S.map((s,i)=>'G'+(i+1)),datasets:[
+  {label:'VP',data:S.map(s=>s.vp),borderColor:c,backgroundColor:c,tension:.2,pointRadius:S.map(s=>s.win?7:4),
+   pointBackgroundColor:S.map(s=>s.win?'#d9a441':c),pointBorderColor:S.map(s=>s.win?'#8b5e3c':c),borderWidth:2}]},
+  options:{plugins:{tooltip:{callbacks:{title:it=>{const s=S[it[0].dataIndex];return `Game ${it[0].dataIndex+1} (log #${s.no}) · ${fmtDate(s.date,false)}`;},
+    afterTitle:it=>{const s=S[it[0].dataIndex];return `${s.win?'🏆 Won':ord(s.pos)+' of '+s.n}`;}}}},
+   scales:{y:{beginAtZero:true,suggestedMax:12,title:{display:true,text:'Victory points'}},x:{offset:S.length<3,ticks:{autoSkip:true,maxRotation:0}}}}});
+
+const BOARD=[['settlements','Settlements'],['cities','Cities'],['roads','Roads'],['longest_road_length','Longest road']];
+const CARDS=[['knights','Knights'],['year_of_plenty','Year of Plenty'],['monopoly','Monopoly'],['vp_cards','VP cards']];
+function bars(el, keys){
+  new Chart(document.getElementById(el),{type:'bar',data:{labels:keys.map(k=>k[1]),datasets:[
+    {label:NAME(id),data:keys.map(k=>P.avg[k[0]]),backgroundColor:c,borderRadius:6},
+    {label:'Group avg',data:keys.map(k=>D.group.avg[k[0]]),backgroundColor:'rgba(139,94,60,.30)',borderRadius:6}]},
+    options:{scales:{y:{beginAtZero:true},x:{ticks:{maxRotation:0,font:{size:innerWidth<640?10:12}}}}}});
+}
+bars('board', BOARD);
+bars('cardsChart', CARDS);
+
+const CATS=[
+  ['settlements','Settlements'],
+  ['cities','Cities'],
+  ['building_vp','Points from buildings'],
+  ['roads','Roads on board'],
+  ['longest_road_length','Longest unbroken road'],
+  ['knights','Knights played'],
+  ['year_of_plenty','Year of Plenty played'],
+  ['road_building','Road Building played'],
+  ['monopoly','Monopoly played'],
+  ['dev_cards','Dev cards played'],
+  ['vp_cards','Victory point cards'],
+];
+function edge(k){ const a=P.avg[k], b=D.group.avg[k]; return (a==null||b==null)?null:a-b; }
+document.querySelector('#cats tbody').innerHTML=CATS.map(([k,label])=>{
+  const m=P.max[k], n=P.n[k];
+  const best=m?`<a href="log.html#game-${m.no}" title="Game #${m.no}">${m.value}</a>`:na();
+  const dot=n>0&&n<P.games?'<span class="note-dot" title="Not recorded in every game">●</span>':'';
+  return `<tr><td>${label}</td><td><b>${fx(P.avg[k])}</b></td><td>${best}</td><td>${n}${dot}</td><td class="${edge(k)>0?'up':edge(k)<0?'down':''}">${sgn(edge(k))}</td></tr>`;
+}).join('');
+const rbMissing=P.n.road_building<P.games, devMissing=P.n.dev_cards<P.games;
+document.getElementById('catnote').textContent=`Average and best in each category across ${P.games} game${P.games>1?'s':''}.`+(P.games<5?' Small sample, so treat the comparison lightly.':'');
+document.getElementById('catfoot').innerHTML=`Avg and Best count only the games where that number was recorded, so a missing number is not a zero.`+
+  (rbMissing?` Road Building was not recorded in ${P.games-P.n.road_building} of ${P.games} game${P.games>1?'s':''}.`:'')+
+  (devMissing?` Dev cards played adds knights, Year of Plenty, Road Building and Monopoly, and stays NA when any of those four was not recorded.`:'');
+
+function heldRow(key, label){
+  const h=P.held[key], g=D.group.held[key];
+  return `<tr><td>${label}</td><td>${h.held}</td><td>${h.known}</td><td><b>${pct(h.pct)}</b></td><td>${pct(g.pct)}</td></tr>`;
+}
+document.querySelector('#held tbody').innerHTML=heldRow('longest_road','Longest Road')+heldRow('largest_army','Largest Army');
+
+const h2h=Object.entries(P.h2h);
+document.querySelector('#h2h tbody').innerHTML=h2h.length?h2h.map(([o,r])=>`<tr><td>${plink(o)}</td><td>${r.games}</td><td>${r.w}</td><td>${r.l}</td><td>${r.t}</td>
+  <td class="${r.w>r.l?'up':r.w<r.l?'down':''}"><b>${r.w>r.l?'Leads':r.w<r.l?'Trails':'Even'}</b></td></tr>`).join('')
+  :'<tr><td colspan="6">No shared games yet.</td></tr>';
+
+const bg=D.games.find(x=>x.no===P.best_game.no), me=bg.players.find(x=>x.id===id);
+document.getElementById('bestcard').innerHTML=`<h3>⭐ Best game</h3><div class="big">${me.total}</div>
+  <p>${fmtDate(bg.date)} · ${me.win?'🏆 won':ord(me.pos)+' of '+bg.n}${me.margin!=null?` (${sgn(me.margin,0)} vs next best)`:''}${me.color?` · ${esc(me.color)}`:''}</p>
+  <p class="muted">${num(me.building_vp)} from buildings, ${num(me.longest_road_vp)} Longest Road, ${num(me.largest_army_vp)} Largest Army, ${num(me.vp_cards)} victory point card${me.vp_cards===1?'':'s'}.</p>
+  <p class="muted">Settlements ${num(me.settlements)} · Cities ${num(me.cities)} · Roads ${num(me.roads)} (longest ${num(me.longest_road_length)}) · Knights ${num(me.knights)} · Year of Plenty ${num(me.year_of_plenty)} · Road Building ${num(me.road_building)} · Monopoly ${num(me.monopoly)}</p>
+  <p><a href="log.html#game-${bg.no}">Open the full scorecard →</a></p>`;
+</script></body></html>
