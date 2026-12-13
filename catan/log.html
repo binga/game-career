@@ -5,6 +5,13 @@
 <main>
   <h1>Game log</h1>
   <p class="lede" id="lede"></p>
+  <p class="legend-note res-key">
+    <span class="item"><span class="res wheat"></span>Wheat · victory points</span>
+    <span class="item"><span class="res brick"></span>Brick · roads</span>
+    <span class="item"><span class="res lumber"></span>Lumber · longest road</span>
+    <span class="item"><span class="res sheep"></span>Sheep · settlements and development cards</span>
+    <span class="item"><span class="res ore"></span>Ore · cities and knights</span>
+  </p>
   <div class="toolbar">
     <label>Show games with <select id="who"><option value="">everyone</option></select></label>
   </div>
@@ -35,8 +42,8 @@ const ROWS=[
 ];
 function sheet(g){
   const ps=g.players;
-  const body=ROWS.map(([label,key,cls])=>`<tr class="${cls}"><td>${label}</td>${ps.map(p=>`<td${p.win?' class="win-col"':''}>${num(p[key])}</td>`).join('')}</tr>`).join('');
-  return `<div class="tablewrap"><table><thead><tr><th></th>${ps.map(p=>`<th${p.win?' class="win-col"':''}>${p.win?'🏆 ':''}${plink(p.id)}${pieceLabel(p.color)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+  const body=ROWS.map(([label,key,cls])=>`<tr class="${cls}"><td>${resMark(key)}${label}</td>${ps.map(p=>`<td${p.win?' class="win-col"':''}>${num(p[key])}</td>`).join('')}</tr>`).join('');
+  return `<div class="tablewrap"><table><thead><tr><th></th>${ps.map(p=>`<th class="${p.color?'piece-'+p.color.toLowerCase():''}">${p.win?'🏆 ':''}${headLink(p.id)}${pieceLabel(p.color)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 function gameCard(g){
   const scored=g.players.filter(p=>p.total!=null);
@@ -45,7 +52,7 @@ function gameCard(g){
   const ranks=ranked.map(p=>`<div class="rank ${p.win?'win':''}">
       <div class="pos">${p.win?'🏆':(p.pos?ord(p.pos):'?')}</div>
       <div><div class="nm">${plink(p.id)}</div>
-        <div class="bar-track"><div class="bar-fill" style="width:${p.total==null?0:Math.max(6,p.total/top*100)}%"></div></div></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${p.total==null?0:Math.max(6,p.total/top*100)}%;background:${(PIECE[p.color]||{}).fill||'#1a6ea8'};${p.color==='White'?'border:1px solid #1c2330;box-sizing:border-box':''}"></div></div></div>
       <div class="sc">${num(p.total)}</div></div>`).join('');
   const margin=g.win_margin==null?'':(g.win_margin===0?' · tied on VP':` · won by ${g.win_margin} pt${g.win_margin===1?'':'s'}`);
   const notes=g.notes.length?`<div class="game-notes">📝 ${g.notes.map(n=>esc(NAMEIFY(n))).join(' ')}</div>`:'';

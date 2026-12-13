@@ -17,6 +17,13 @@
 
   <h2>📊 Category averages</h2>
   <p class="lede" id="catnote"></p>
+  <p class="legend-note res-key">
+    <span class="item"><span class="res wheat"></span>Wheat · victory points</span>
+    <span class="item"><span class="res brick"></span>Brick · roads</span>
+    <span class="item"><span class="res lumber"></span>Lumber · longest road</span>
+    <span class="item"><span class="res sheep"></span>Sheep · settlements and development cards</span>
+    <span class="item"><span class="res ore"></span>Ore · cities and knights</span>
+  </p>
   <div class="grid g2">
     <div class="card"><h3>On the board</h3><div class="chartbox sm"><canvas id="board"></canvas></div></div>
     <div class="card"><h3>Cards</h3><div class="chartbox sm"><canvas id="cardsChart"></canvas></div></div>
@@ -44,8 +51,8 @@ renderChrome('player');
 let id=new URLSearchParams(location.search).get('p'); if(!D.players[id]) id=ORDER[0];
 const P=D.players[id], c=COLOR(id);
 document.title=`${NAME(id)} · Catan Stats`;
-document.getElementById('chips').innerHTML=ORDER.map(x=>`<a class="chip ${x===id?'active':''}" href="?p=${encodeURIComponent(x)}">${esc(NAME(x))}</a>`).join('');
-document.getElementById('title').innerHTML=`<span style="color:${c}">●</span> ${esc(NAME(id))}`;
+document.getElementById('chips').innerHTML=ORDER.map(x=>chip(x, x===id)).join('');
+document.getElementById('title').innerHTML=`${swatchHtml(pieceKey(id))}${esc(NAME(id))}`;
 function joinAnd(xs){ if(xs.length<2) return xs.join(''); if(xs.length===2) return xs.join(' and '); return xs.slice(0,-1).join(', ')+' and '+xs[xs.length-1]; }
 const when=P.games>1?`${P.games} games from ${fmtDate(P.first_date,false)} to ${fmtDate(P.last_date,false)}`:`1 game, on ${fmtDate(P.first_date)}`;
 document.getElementById('sub').textContent=when+(P.colors.length?`, playing ${joinAnd(P.colors)}.` :'.');
@@ -60,9 +67,11 @@ document.getElementById('cards').innerHTML=cards.map(([k,v,s])=>`<div class="sta
 const few=P.games<5;
 document.getElementById('trend').innerHTML=`<span class="trend ${few?'flat':''}">${few?'→':'↗'} ${P.games===1?'Only 1 game, too few for a trend':few?`Only ${P.games} games, too few for a trend`:'VP by game'}</span>`;
 const S=P.series;
+const white=pieceKey(id)==='White';
 new Chart(document.getElementById('line'),{type:'line',data:{labels:S.map((s,i)=>'G'+(i+1)),datasets:[
-  {label:'VP',data:S.map(s=>s.vp),borderColor:c,backgroundColor:c,tension:.2,pointRadius:S.map(s=>s.win?7:4),
-   pointBackgroundColor:S.map(s=>s.win?'#d9a441':c),pointBorderColor:S.map(s=>s.win?'#8b5e3c':c),borderWidth:2}]},
+  {label:'VP',data:S.map(s=>s.vp),tension:.2,borderColor:white?'#1c2330':c,backgroundColor:white?'#f7f4ee':c,borderWidth:white?3:2,
+   pointRadius:S.map(s=>s.win?7:5),pointBackgroundColor:S.map(s=>s.win?RES_COLOR.wheat:(white?'#f7f4ee':c)),
+   pointBorderColor:'#1c2330',pointBorderWidth:2}]},
   options:{plugins:{tooltip:{callbacks:{title:it=>{const s=S[it[0].dataIndex];return `Game ${it[0].dataIndex+1} (log #${s.no}) · ${fmtDate(s.date,false)}`;},
     afterTitle:it=>{const s=S[it[0].dataIndex];return `${s.win?'🏆 Won':ord(s.pos)+' of '+s.n}`;}}}},
    scales:{y:{beginAtZero:true,suggestedMax:12,title:{display:true,text:'Victory points'}},x:{offset:S.length<3,ticks:{autoSkip:true,maxRotation:0}}}}});
@@ -70,10 +79,20 @@ new Chart(document.getElementById('line'),{type:'line',data:{labels:S.map((s,i)=
 const BOARD=[['settlements','Settlements'],['cities','Cities'],['roads','Roads'],['longest_road_length','Longest road']];
 const CARDS=[['knights','Knights'],['year_of_plenty','Year of Plenty'],['monopoly','Monopoly'],['vp_cards','VP cards']];
 function bars(el, keys){
+  const kinds=keys.map(k=>RESOURCE[k[0]]);
+  const light=k=>k==='wheat'||k==='sheep';
   new Chart(document.getElementById(el),{type:'bar',data:{labels:keys.map(k=>k[1]),datasets:[
-    {label:NAME(id),data:keys.map(k=>P.avg[k[0]]),backgroundColor:c,borderRadius:6},
-    {label:'Group avg',data:keys.map(k=>D.group.avg[k[0]]),backgroundColor:'rgba(139,94,60,.30)',borderRadius:6}]},
-    options:{scales:{y:{beginAtZero:true},x:{ticks:{maxRotation:0,font:{size:innerWidth<640?10:12}}}}}});
+    {label:NAME(id),data:keys.map(k=>P.avg[k[0]]),backgroundColor:kinds.map(k=>RES_COLOR[k]),
+      borderColor:kinds.map(k=>light(k)?'#1c2330':RES_COLOR[k]),borderWidth:kinds.map(k=>light(k)?1.5:0),borderRadius:6},
+    {label:'Group avg',data:keys.map(k=>D.group.avg[k[0]]),backgroundColor:'#e4d2a8',borderColor:'#b7a27a',borderWidth:1,borderRadius:6}]},
+    options:{plugins:{legend:{position:'bottom',labels:{generateLabels(chart){
+      return chart.data.datasets.map((d,i)=>({
+        text:d.label, datasetIndex:i, hidden:!chart.isDatasetVisible(i),
+        fillStyle:i===0?(white?'#f7f4ee':c):'#e4d2a8',
+        strokeStyle:i===0&&white?'#1c2330':'#b7a27a',
+        lineWidth:i===0&&white?2:1
+      }));
+    }}}},scales:{y:{beginAtZero:true},x:{ticks:{maxRotation:0,font:{size:innerWidth<640?10:12}}}}}});
 }
 bars('board', BOARD);
 bars('cardsChart', CARDS);
@@ -96,7 +115,7 @@ document.querySelector('#cats tbody').innerHTML=CATS.map(([k,label])=>{
   const m=P.max[k], n=P.n[k];
   const best=m?`<a href="log.html#game-${m.no}" title="Game #${m.no}">${m.value}</a>`:na();
   const dot=n>0&&n<P.games?'<span class="note-dot" title="Not recorded in every game">●</span>':'';
-  return `<tr><td>${label}</td><td><b>${fx(P.avg[k])}</b></td><td>${best}</td><td>${n}${dot}</td><td class="${edge(k)>0?'up':edge(k)<0?'down':''}">${sgn(edge(k))}</td></tr>`;
+  return `<tr><td>${resMark(k)}${label}</td><td><b>${fx(P.avg[k])}</b></td><td>${best}</td><td>${n}${dot}</td><td class="${edge(k)>0?'up':edge(k)<0?'down':''}">${sgn(edge(k))}</td></tr>`;
 }).join('');
 const rbMissing=P.n.road_building<P.games, devMissing=P.n.dev_cards<P.games;
 document.getElementById('catnote').textContent=`Average and best in each category across ${P.games} game${P.games>1?'s':''}.`+(P.games<5?' Small sample, so treat the comparison lightly.':'');
@@ -106,7 +125,7 @@ document.getElementById('catfoot').innerHTML=`Avg and Best count only the games 
 
 function heldRow(key, label){
   const h=P.held[key], g=D.group.held[key];
-  return `<tr><td>${label}</td><td>${h.held}</td><td>${h.known}</td><td><b>${pct(h.pct)}</b></td><td>${pct(g.pct)}</td></tr>`;
+  return `<tr><td>${resMark(key)}${label}</td><td>${h.held}</td><td>${h.known}</td><td><b>${pct(h.pct)}</b></td><td>${pct(g.pct)}</td></tr>`;
 }
 document.querySelector('#held tbody').innerHTML=heldRow('longest_road','Longest Road')+heldRow('largest_army','Largest Army');
 
