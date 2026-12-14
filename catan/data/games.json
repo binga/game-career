@@ -110,6 +110,75 @@
           "vp_total": 8
         }
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "players": [
+        {
+          "id": "Su",
+          "color": "Blue",
+          "settlements": 3,
+          "cities": 2,
+          "roads": null,
+          "longest_road_length": null,
+          "longest_road": false,
+          "knights": null,
+          "largest_army": false,
+          "year_of_plenty": null,
+          "road_building": null,
+          "monopoly": null,
+          "vp_cards": null,
+          "vp_total": 7
+        },
+        {
+          "id": "Ni",
+          "color": "Red",
+          "settlements": 2,
+          "cities": 2,
+          "roads": null,
+          "longest_road_length": null,
+          "longest_road": true,
+          "knights": 3,
+          "largest_army": false,
+          "year_of_plenty": null,
+          "road_building": null,
+          "monopoly": null,
+          "vp_cards": 1,
+          "vp_total": 9
+        },
+        {
+          "id": "Ph",
+          "color": "White",
+          "settlements": 0,
+          "cities": 4,
+          "roads": null,
+          "longest_road_length": null,
+          "longest_road": false,
+          "knights": 5,
+          "largest_army": true,
+          "year_of_plenty": null,
+          "road_building": null,
+          "monopoly": 2,
+          "vp_cards": 1,
+          "vp_total": 11
+        },
+        {
+          "id": "Sh",
+          "color": "Orange",
+          "settlements": 3,
+          "cities": 1,
+          "roads": null,
+          "longest_road_length": null,
+          "longest_road": false,
+          "knights": 4,
+          "largest_army": false,
+          "year_of_plenty": null,
+          "road_building": null,
+          "monopoly": null,
+          "vp_cards": null,
+          "vp_total": 5
+        }
+      ]
     }
   ]
 }
