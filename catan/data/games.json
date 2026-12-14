@@ -165,7 +165,7 @@
         {
           "id": "Sh",
           "color": "Orange",
-          "settlements": 3,
+          "settlements": 4,
           "cities": 1,
           "roads": null,
           "longest_road_length": null,
@@ -176,7 +176,7 @@
           "road_building": null,
           "monopoly": null,
           "vp_cards": null,
-          "vp_total": 5
+          "vp_total": 6
         }
       ]
     }
