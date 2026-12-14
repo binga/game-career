@@ -6482,6 +6482,199 @@
     "Ph"
    ],
    "game_no": 39
+  },
+  {
+   "id": "p10-c1r1",
+   "date": "2026-12-14",
+   "date_raw": "14-12-2026",
+   "date_confidence": "clear",
+   "date_prefix_text": null,
+   "source_photo": "photo upload 14 Dec 2026 (single pad)",
+   "grid_position": {
+    "col": 1,
+    "row": 1,
+    "note": "position in the photo as taken (landscape, pads sideways): col 1 = leftmost column of pads, row 1 = top"
+   },
+   "crop": "crops/p10_c1r1.jpg",
+   "num_players": 4,
+   "players": [
+    {
+     "name": "Sh",
+     "wildlife": {
+      "bear": 10,
+      "elk": 2,
+      "salmon": 17,
+      "hawk": 39,
+      "fox": 3
+     },
+     "habitats": {
+      "mountain": {
+       "corridor": 12,
+       "bonus": 3
+      },
+      "forest": {
+       "corridor": 6,
+       "bonus": 0
+      },
+      "prairie": {
+       "corridor": 5,
+       "bonus": 0
+      },
+      "wetland": {
+       "corridor": 4,
+       "bonus": 0
+      },
+      "river": {
+       "corridor": 2,
+       "bonus": 0
+      }
+     },
+     "wildlife_subtotal_written": 71,
+     "wildlife_subtotal_computed": 71,
+     "habitat_corridor_total": 29,
+     "habitat_bonus_total": 3,
+     "habitat_subtotal_written": 32,
+     "habitat_subtotal_computed": 32,
+     "nature_tokens": 1,
+     "total_written": 104,
+     "arithmetic_ok": true
+    },
+    {
+     "name": "Ni",
+     "wildlife": {
+      "bear": 8,
+      "elk": 18,
+      "salmon": 17,
+      "hawk": 15,
+      "fox": 8
+     },
+     "habitats": {
+      "mountain": {
+       "corridor": 5,
+       "bonus": 0
+      },
+      "forest": {
+       "corridor": 6,
+       "bonus": 0
+      },
+      "prairie": {
+       "corridor": 5,
+       "bonus": 0
+      },
+      "wetland": {
+       "corridor": 10,
+       "bonus": 3
+      },
+      "river": {
+       "corridor": 4,
+       "bonus": 0
+      }
+     },
+     "wildlife_subtotal_written": 66,
+     "wildlife_subtotal_computed": 66,
+     "habitat_corridor_total": 30,
+     "habitat_bonus_total": 3,
+     "habitat_subtotal_written": 33,
+     "habitat_subtotal_computed": 33,
+     "nature_tokens": 0,
+     "total_written": 99,
+     "arithmetic_ok": true
+    },
+    {
+     "name": "Su",
+     "wildlife": {
+      "bear": 18,
+      "elk": 18,
+      "salmon": 11,
+      "hawk": 0,
+      "fox": 14
+     },
+     "habitats": {
+      "mountain": {
+       "corridor": 3,
+       "bonus": 0
+      },
+      "forest": {
+       "corridor": 9,
+       "bonus": 3
+      },
+      "prairie": {
+       "corridor": 5,
+       "bonus": 0
+      },
+      "wetland": {
+       "corridor": 5,
+       "bonus": 1
+      },
+      "river": {
+       "corridor": 6,
+       "bonus": 3
+      }
+     },
+     "wildlife_subtotal_written": 61,
+     "wildlife_subtotal_computed": 61,
+     "habitat_corridor_total": 28,
+     "habitat_bonus_total": 7,
+     "habitat_subtotal_written": 35,
+     "habitat_subtotal_computed": 35,
+     "nature_tokens": 3,
+     "total_written": 99,
+     "arithmetic_ok": true
+    },
+    {
+     "name": "Ph",
+     "wildlife": {
+      "bear": 13,
+      "elk": 10,
+      "salmon": 11,
+      "hawk": 18,
+      "fox": 10
+     },
+     "habitats": {
+      "mountain": {
+       "corridor": 6,
+       "bonus": 1
+      },
+      "forest": {
+       "corridor": 6,
+       "bonus": 0
+      },
+      "prairie": {
+       "corridor": 9,
+       "bonus": 3
+      },
+      "wetland": {
+       "corridor": 4,
+       "bonus": 0
+      },
+      "river": {
+       "corridor": 5,
+       "bonus": 1
+      }
+     },
+     "wildlife_subtotal_written": 62,
+     "wildlife_subtotal_computed": 62,
+     "habitat_corridor_total": 30,
+     "habitat_bonus_total": 5,
+     "habitat_subtotal_written": 35,
+     "habitat_subtotal_computed": 35,
+     "nature_tokens": 0,
+     "total_written": 97,
+     "arithmetic_ok": true
+    }
+   ],
+   "winners_by_written_total": [
+    "Sh"
+   ],
+   "notes": [
+    "Single pad from the photo uploaded on 14 Dec 2026.",
+    "Ni and Su tied on 99; Cascadia tiebreaker (most nature tokens) favours Su (3 vs 0), so Su is 2nd and Ni is 3rd."
+   ],
+   "date_best_guess": "2026-12-14",
+   "winner_after_nature_token_tiebreak": [
+    "Sh"
+   ],
+   "game_no": 40
   }
  ]
 }
