@@ -22,9 +22,9 @@
   },
   "group": {
     "avg": {
-      "settlements": 3.2,
+      "settlements": 3.3,
       "cities": 1.9,
-      "building_vp": 7.0,
+      "building_vp": 7.1,
       "roads": 10.17,
       "longest_road_length": 6.67,
       "knights": 2.33,
@@ -35,7 +35,7 @@
       "vp_cards": 0.8,
       "longest_road_vp": 0.6,
       "largest_army_vp": 0.4,
-      "total": 8.4
+      "total": 8.5
     },
     "held": {
       "longest_road": {
@@ -307,9 +307,9 @@
         {
           "id": "Sh",
           "color": "Orange",
-          "settlements": 3,
+          "settlements": 4,
           "cities": 1,
-          "building_vp": 5,
+          "building_vp": 6,
           "roads": null,
           "longest_road_length": null,
           "longest_road": false,
@@ -322,10 +322,10 @@
           "monopoly": null,
           "dev_cards": null,
           "vp_cards": null,
-          "total": 5,
+          "total": 6,
           "pos": 4,
           "win": false,
-          "margin": -6
+          "margin": -5
         }
       ]
     }
@@ -832,16 +832,16 @@
       "games": 1,
       "wins": 0,
       "win_pct": 0.0,
-      "avg_vp": 5.0,
-      "best_vp": 5,
+      "avg_vp": 6.0,
+      "best_vp": 6,
       "best_game": {
         "no": 3,
         "date": "2026-12-14",
-        "vp": 5,
+        "vp": 6,
         "pos": 4,
         "n": 4,
         "win": false,
-        "margin": -6
+        "margin": -5
       },
       "first_date": "2026-12-14",
       "last_date": "2026-12-14",
@@ -852,16 +852,16 @@
         {
           "no": 3,
           "date": "2026-12-14",
-          "vp": 5,
+          "vp": 6,
           "pos": 4,
           "n": 4,
           "win": false
         }
       ],
       "avg": {
-        "settlements": 3.0,
+        "settlements": 4.0,
         "cities": 1.0,
-        "building_vp": 5.0,
+        "building_vp": 6.0,
         "roads": null,
         "longest_road_length": null,
         "knights": 4.0,
@@ -872,7 +872,7 @@
         "vp_cards": null,
         "longest_road_vp": 0.0,
         "largest_army_vp": 0.0,
-        "total": 5.0
+        "total": 6.0
       },
       "n": {
         "settlements": 1,
@@ -892,7 +892,7 @@
       },
       "max": {
         "settlements": {
-          "value": 3,
+          "value": 4,
           "no": 3
         },
         "cities": {
@@ -900,7 +900,7 @@
           "no": 3
         },
         "building_vp": {
-          "value": 5,
+          "value": 6,
           "no": 3
         },
         "roads": null,
@@ -923,7 +923,7 @@
           "no": 3
         },
         "total": {
-          "value": 5,
+          "value": 6,
           "no": 3
         }
       },
