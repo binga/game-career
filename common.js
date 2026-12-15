@@ -21,7 +21,7 @@ function renderChrome(active){
   const nav = [['index.html','Leaderboard','leaderboard'],['player.html','Player stats','player'],['log.html','Game log','log']];
   const page = {leaderboard:'index.html', player:'player.html', log:'log.html'}[active] || 'index.html';
   document.body.insertAdjacentHTML('afterbegin', `<header class="site"><div class="bar">
-    <a class="brand" href="index.html"><span class="hex">🌲</span>Cascadia Stats</a>
+    <a class="brand" href="index.html"><span class="hex">🌲</span>Game Stats</a>
     <nav class="games" aria-label="Games"><a href="${page}" class="active">Cascadia</a><a href="catan/${page}">Catan</a></nav>
     <nav class="main">${nav.map(([h,t,k])=>`<a href="${h}" class="${k===active?'active':''}">${t}</a>`).join('')}</nav></div></header>`);
   const i=D.insights;

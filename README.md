@@ -1,4 +1,4 @@
-# Game stats
+# Game Stats
 
 Public stats for our home board-game group. Cascadia is at the site root. Catan is at `catan/`. Both are plain HTML/CSS/JS (Chart.js is vendored in `vendor/`). The header on every page links the two games.
 

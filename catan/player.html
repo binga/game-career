@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Player · Catan Stats</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="style.css">
+<title>Player · Catan · Game Stats</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
 </head><body>
 <main>
@@ -50,7 +50,7 @@
 renderChrome('player');
 let id=new URLSearchParams(location.search).get('p'); if(!D.players[id]) id=ORDER[0];
 const P=D.players[id], c=COLOR(id);
-document.title=`${NAME(id)} · Catan Stats`;
+document.title=`${NAME(id)} · Catan · Game Stats`;
 document.getElementById('chips').innerHTML=ORDER.map(x=>chip(x, x===id)).join('');
 document.getElementById('title').innerHTML=`${swatchHtml(pieceKey(id))}${esc(NAME(id))}`;
 function joinAnd(xs){ if(xs.length<2) return xs.join(''); if(xs.length===2) return xs.join(' and '); return xs.slice(0,-1).join(', ')+' and '+xs[xs.length-1]; }
