@@ -25,28 +25,28 @@
       "settlements": 3.31,
       "cities": 1.69,
       "building_vp": 6.69,
-      "roads": 9.22,
-      "longest_road_length": 6.33,
-      "knights": 2.17,
+      "roads": 9.58,
+      "longest_road_length": 7.42,
+      "knights": 1.93,
       "year_of_plenty": 0.33,
       "road_building": 0.33,
-      "monopoly": 0.75,
-      "dev_cards": null,
-      "vp_cards": 0.88,
+      "monopoly": 0.57,
+      "dev_cards": 2.0,
+      "vp_cards": 0.91,
       "longest_road_vp": 0.62,
-      "largest_army_vp": 0.46,
+      "largest_army_vp": 0.38,
       "total": 8.31
     },
     "held": {
       "longest_road": {
-        "held": 4,
-        "known": 13,
-        "pct": 30.8
+        "held": 5,
+        "known": 16,
+        "pct": 31.2
       },
       "largest_army": {
         "held": 3,
-        "known": 13,
-        "pct": 23.1
+        "known": 16,
+        "pct": 18.8
       }
     }
   },
@@ -413,16 +413,101 @@
           "margin": -1
         }
       ]
+    },
+    {
+      "no": 5,
+      "id": "2026-12-22",
+      "date": "2026-12-22",
+      "n": 3,
+      "winners": [
+        "Su"
+      ],
+      "win_margin": 2,
+      "photo": null,
+      "photo_caption": null,
+      "photo_alt": "Board, game 5, 2026-12-22",
+      "notes": [],
+      "players": [
+        {
+          "id": "Su",
+          "color": "White",
+          "settlements": 3,
+          "cities": 2,
+          "building_vp": 7,
+          "roads": 13,
+          "longest_road_length": 13,
+          "longest_road": true,
+          "longest_road_vp": 2,
+          "knights": 0,
+          "largest_army": false,
+          "largest_army_vp": 0,
+          "year_of_plenty": 1,
+          "road_building": 0,
+          "monopoly": 0,
+          "dev_cards": 1,
+          "vp_cards": 1,
+          "total": 10,
+          "pos": 1,
+          "win": true,
+          "margin": 2
+        },
+        {
+          "id": "Ni",
+          "color": "Red",
+          "settlements": 3,
+          "cities": 2,
+          "building_vp": 7,
+          "roads": 9,
+          "longest_road_length": 9,
+          "longest_road": false,
+          "longest_road_vp": 0,
+          "knights": 2,
+          "largest_army": false,
+          "largest_army_vp": 0,
+          "year_of_plenty": 0,
+          "road_building": 0,
+          "monopoly": 0,
+          "dev_cards": 2,
+          "vp_cards": 1,
+          "total": 8,
+          "pos": 2,
+          "win": false,
+          "margin": -2
+        },
+        {
+          "id": "Ph",
+          "color": "Blue",
+          "settlements": 4,
+          "cities": 1,
+          "building_vp": 6,
+          "roads": 10,
+          "longest_road_length": 10,
+          "longest_road": false,
+          "longest_road_vp": 0,
+          "knights": 1,
+          "largest_army": false,
+          "largest_army_vp": 0,
+          "year_of_plenty": 0,
+          "road_building": 1,
+          "monopoly": 1,
+          "dev_cards": 3,
+          "vp_cards": 1,
+          "total": 7,
+          "pos": 3,
+          "win": false,
+          "margin": -3
+        }
+      ]
     }
   ],
   "players": {
     "Su": {
       "id": "Su",
       "name": "Sunita",
-      "games": 4,
-      "wins": 1,
-      "win_pct": 25.0,
-      "avg_vp": 7.5,
+      "games": 5,
+      "wins": 2,
+      "win_pct": 40.0,
+      "avg_vp": 8.0,
       "best_vp": 10,
       "best_game": {
         "no": 1,
@@ -434,9 +519,10 @@
         "margin": 2
       },
       "first_date": "2026-12-13",
-      "last_date": "2026-12-18",
+      "last_date": "2026-12-22",
       "colors": [
-        "Blue"
+        "Blue",
+        "White"
       ],
       "series": [
         {
@@ -470,39 +556,47 @@
           "pos": 3,
           "n": 3,
           "win": false
+        },
+        {
+          "no": 5,
+          "date": "2026-12-22",
+          "vp": 10,
+          "pos": 1,
+          "n": 3,
+          "win": true
         }
       ],
       "avg": {
-        "settlements": 3.75,
-        "cities": 1.25,
-        "building_vp": 6.25,
-        "roads": 10.0,
-        "longest_road_length": 7.67,
-        "knights": 0.33,
-        "year_of_plenty": 0.0,
+        "settlements": 3.6,
+        "cities": 1.4,
+        "building_vp": 6.4,
+        "roads": 10.75,
+        "longest_road_length": 9.0,
+        "knights": 0.25,
+        "year_of_plenty": 0.33,
         "road_building": 0.0,
         "monopoly": 0.0,
-        "dev_cards": null,
-        "vp_cards": 0.5,
-        "longest_road_vp": 1.0,
+        "dev_cards": 1.0,
+        "vp_cards": 0.67,
+        "longest_road_vp": 1.2,
         "largest_army_vp": 0.0,
-        "total": 7.5
+        "total": 8.0
       },
       "n": {
-        "settlements": 4,
-        "cities": 4,
-        "building_vp": 4,
-        "roads": 3,
-        "longest_road_length": 3,
-        "knights": 3,
-        "year_of_plenty": 2,
-        "road_building": 1,
-        "monopoly": 1,
-        "dev_cards": 0,
-        "vp_cards": 2,
-        "longest_road_vp": 4,
-        "largest_army_vp": 4,
-        "total": 4
+        "settlements": 5,
+        "cities": 5,
+        "building_vp": 5,
+        "roads": 4,
+        "longest_road_length": 4,
+        "knights": 4,
+        "year_of_plenty": 3,
+        "road_building": 2,
+        "monopoly": 2,
+        "dev_cards": 1,
+        "vp_cards": 3,
+        "longest_road_vp": 5,
+        "largest_army_vp": 5,
+        "total": 5
       },
       "max": {
         "settlements": {
@@ -522,16 +616,16 @@
           "no": 1
         },
         "longest_road_length": {
-          "value": 10,
-          "no": 1
+          "value": 13,
+          "no": 5
         },
         "knights": {
           "value": 1,
           "no": 2
         },
         "year_of_plenty": {
-          "value": 0,
-          "no": 1
+          "value": 1,
+          "no": 5
         },
         "road_building": {
           "value": 0,
@@ -541,7 +635,10 @@
           "value": 0,
           "no": 1
         },
-        "dev_cards": null,
+        "dev_cards": {
+          "value": 1,
+          "no": 5
+        },
         "vp_cards": {
           "value": 1,
           "no": 4
@@ -561,28 +658,28 @@
       },
       "held": {
         "longest_road": {
-          "held": 2,
-          "known": 4,
-          "pct": 50.0
+          "held": 3,
+          "known": 5,
+          "pct": 60.0
         },
         "largest_army": {
           "held": 0,
-          "known": 4,
+          "known": 5,
           "pct": 0.0
         }
       },
       "h2h": {
         "Ni": {
-          "w": 1,
+          "w": 2,
           "l": 3,
           "t": 0,
-          "games": 4
+          "games": 5
         },
         "Ph": {
-          "w": 2,
+          "w": 3,
           "l": 2,
           "t": 0,
-          "games": 4
+          "games": 5
         },
         "Sh": {
           "w": 1,
@@ -595,10 +692,10 @@
     "Ni": {
       "id": "Ni",
       "name": "Nimi",
-      "games": 4,
+      "games": 5,
       "wins": 2,
-      "win_pct": 50.0,
-      "avg_vp": 9.0,
+      "win_pct": 40.0,
+      "avg_vp": 8.8,
       "best_vp": 10,
       "best_game": {
         "no": 2,
@@ -610,7 +707,7 @@
         "margin": 1
       },
       "first_date": "2026-12-13",
-      "last_date": "2026-12-18",
+      "last_date": "2026-12-22",
       "colors": [
         "Red"
       ],
@@ -646,39 +743,47 @@
           "pos": 1,
           "n": 3,
           "win": true
+        },
+        {
+          "no": 5,
+          "date": "2026-12-22",
+          "vp": 8,
+          "pos": 2,
+          "n": 3,
+          "win": false
         }
       ],
       "avg": {
-        "settlements": 3.25,
-        "cities": 1.75,
-        "building_vp": 6.75,
-        "roads": 9.33,
-        "longest_road_length": 7.67,
-        "knights": 2.25,
-        "year_of_plenty": 0.5,
-        "road_building": 1.0,
-        "monopoly": 1.0,
-        "dev_cards": null,
+        "settlements": 3.2,
+        "cities": 1.8,
+        "building_vp": 6.8,
+        "roads": 9.25,
+        "longest_road_length": 8.0,
+        "knights": 2.2,
+        "year_of_plenty": 0.33,
+        "road_building": 0.5,
+        "monopoly": 0.5,
+        "dev_cards": 2.0,
         "vp_cards": 1.0,
-        "longest_road_vp": 1.0,
-        "largest_army_vp": 0.5,
-        "total": 9.0
+        "longest_road_vp": 0.8,
+        "largest_army_vp": 0.4,
+        "total": 8.8
       },
       "n": {
-        "settlements": 4,
-        "cities": 4,
-        "building_vp": 4,
-        "roads": 3,
-        "longest_road_length": 3,
-        "knights": 4,
-        "year_of_plenty": 2,
-        "road_building": 1,
-        "monopoly": 1,
-        "dev_cards": 0,
-        "vp_cards": 3,
-        "longest_road_vp": 4,
-        "largest_army_vp": 4,
-        "total": 4
+        "settlements": 5,
+        "cities": 5,
+        "building_vp": 5,
+        "roads": 4,
+        "longest_road_length": 4,
+        "knights": 5,
+        "year_of_plenty": 3,
+        "road_building": 2,
+        "monopoly": 2,
+        "dev_cards": 1,
+        "vp_cards": 4,
+        "longest_road_vp": 5,
+        "largest_army_vp": 5,
+        "total": 5
       },
       "max": {
         "settlements": {
@@ -717,7 +822,10 @@
           "value": 1,
           "no": 1
         },
-        "dev_cards": null,
+        "dev_cards": {
+          "value": 2,
+          "no": 5
+        },
         "vp_cards": {
           "value": 1,
           "no": 1
@@ -738,27 +846,27 @@
       "held": {
         "longest_road": {
           "held": 2,
-          "known": 4,
-          "pct": 50.0
+          "known": 5,
+          "pct": 40.0
         },
         "largest_army": {
           "held": 1,
-          "known": 4,
-          "pct": 25.0
+          "known": 5,
+          "pct": 20.0
         }
       },
       "h2h": {
         "Ph": {
-          "w": 2,
+          "w": 3,
           "l": 2,
           "t": 0,
-          "games": 4
+          "games": 5
         },
         "Su": {
           "w": 3,
-          "l": 1,
+          "l": 2,
           "t": 0,
-          "games": 4
+          "games": 5
         },
         "Sh": {
           "w": 1,
@@ -771,10 +879,10 @@
     "Ph": {
       "id": "Ph",
       "name": "Phani",
-      "games": 4,
+      "games": 5,
       "wins": 1,
-      "win_pct": 25.0,
-      "avg_vp": 9.0,
+      "win_pct": 20.0,
+      "avg_vp": 8.6,
       "best_vp": 11,
       "best_game": {
         "no": 3,
@@ -786,9 +894,10 @@
         "margin": 2
       },
       "first_date": "2026-12-13",
-      "last_date": "2026-12-18",
+      "last_date": "2026-12-22",
       "colors": [
-        "White"
+        "White",
+        "Blue"
       ],
       "series": [
         {
@@ -822,39 +931,47 @@
           "pos": 2,
           "n": 3,
           "win": false
+        },
+        {
+          "no": 5,
+          "date": "2026-12-22",
+          "vp": 7,
+          "pos": 3,
+          "n": 3,
+          "win": false
         }
       ],
       "avg": {
-        "settlements": 2.75,
-        "cities": 2.25,
-        "building_vp": 7.25,
-        "roads": 8.33,
-        "longest_road_length": 3.67,
-        "knights": 3.0,
-        "year_of_plenty": 0.5,
-        "road_building": 0.0,
+        "settlements": 3.0,
+        "cities": 2.0,
+        "building_vp": 7.0,
+        "roads": 8.75,
+        "longest_road_length": 5.25,
+        "knights": 2.6,
+        "year_of_plenty": 0.33,
+        "road_building": 0.5,
         "monopoly": 1.0,
-        "dev_cards": null,
+        "dev_cards": 3.0,
         "vp_cards": 1.0,
         "longest_road_vp": 0.0,
-        "largest_army_vp": 1.0,
-        "total": 9.0
+        "largest_army_vp": 0.8,
+        "total": 8.6
       },
       "n": {
-        "settlements": 4,
-        "cities": 4,
-        "building_vp": 4,
-        "roads": 3,
-        "longest_road_length": 3,
-        "knights": 4,
-        "year_of_plenty": 2,
-        "road_building": 1,
-        "monopoly": 2,
-        "dev_cards": 0,
-        "vp_cards": 3,
-        "longest_road_vp": 4,
-        "largest_army_vp": 4,
-        "total": 4
+        "settlements": 5,
+        "cities": 5,
+        "building_vp": 5,
+        "roads": 4,
+        "longest_road_length": 4,
+        "knights": 5,
+        "year_of_plenty": 3,
+        "road_building": 2,
+        "monopoly": 3,
+        "dev_cards": 1,
+        "vp_cards": 4,
+        "longest_road_vp": 5,
+        "largest_army_vp": 5,
+        "total": 5
       },
       "max": {
         "settlements": {
@@ -874,8 +991,8 @@
           "no": 2
         },
         "longest_road_length": {
-          "value": 6,
-          "no": 2
+          "value": 10,
+          "no": 5
         },
         "knights": {
           "value": 5,
@@ -886,14 +1003,17 @@
           "no": 1
         },
         "road_building": {
-          "value": 0,
-          "no": 4
+          "value": 1,
+          "no": 5
         },
         "monopoly": {
           "value": 2,
           "no": 3
         },
-        "dev_cards": null,
+        "dev_cards": {
+          "value": 3,
+          "no": 5
+        },
         "vp_cards": {
           "value": 1,
           "no": 1
@@ -914,27 +1034,27 @@
       "held": {
         "longest_road": {
           "held": 0,
-          "known": 4,
+          "known": 5,
           "pct": 0.0
         },
         "largest_army": {
           "held": 2,
-          "known": 4,
-          "pct": 50.0
+          "known": 5,
+          "pct": 40.0
         }
       },
       "h2h": {
         "Ni": {
           "w": 2,
-          "l": 2,
+          "l": 3,
           "t": 0,
-          "games": 4
+          "games": 5
         },
         "Su": {
           "w": 2,
-          "l": 2,
+          "l": 3,
           "t": 0,
-          "games": 4
+          "games": 5
         },
         "Sh": {
           "w": 1,
@@ -1080,11 +1200,11 @@
     }
   },
   "insights": {
-    "n_games": 4,
-    "n_rows": 13,
+    "n_games": 5,
+    "n_rows": 16,
     "date_range": [
       "2026-12-13",
-      "2026-12-18"
+      "2026-12-22"
     ],
     "highest_vp": [
       {
@@ -1097,9 +1217,9 @@
     "longest_road_length": [
       {
         "player": "Su",
-        "value": 10,
-        "no": 1,
-        "date": "2026-12-13"
+        "value": 13,
+        "no": 5,
+        "date": "2026-12-22"
       }
     ],
     "most_roads": [
@@ -1119,37 +1239,37 @@
       }
     ],
     "composition": {
-      "building": 51,
-      "longest_road": 6,
+      "building": 71,
+      "longest_road": 8,
       "largest_army": 4,
-      "vp_cards": 7,
-      "total": 68,
-      "sheets": 8,
+      "vp_cards": 10,
+      "total": 93,
+      "sheets": 11,
       "skipped": 5
     },
     "rivalries": [
       {
         "a": "Ni",
         "b": "Ph",
-        "games": 4,
-        "a_wins": 2,
+        "games": 5,
+        "a_wins": 3,
         "b_wins": 2,
         "ties": 0
       },
       {
         "a": "Ni",
         "b": "Su",
-        "games": 4,
+        "games": 5,
         "a_wins": 3,
-        "b_wins": 1,
+        "b_wins": 2,
         "ties": 0
       },
       {
         "a": "Ph",
         "b": "Su",
-        "games": 4,
+        "games": 5,
         "a_wins": 2,
-        "b_wins": 2,
+        "b_wins": 3,
         "ties": 0
       },
       {
