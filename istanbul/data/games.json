@@ -1,0 +1,13 @@
+{
+  "_comment": "One object in games is one Istanbul session. Player ids are the initials in data/players.json (Ni is Nimi). color is the player's color in that game. rubies decides the winner; ties break on lira, then goods, then bonus_cards. Use null for a number that was not recorded: the site shows NA and does not treat it as zero. The winner is computed by make_site_data.py; set winner to a player id only to record an override. After editing, run: python3 make_site_data.py",
+  "games": [
+    {
+      "date": "2026-12-22",
+      "players": [
+        {"id": "Ni", "color": "Red",    "rubies": 5, "lira": 2,  "goods": 0, "bonus_cards": 0, "mosque_tiles": 2, "wheelbarrow_extensions": 0},
+        {"id": "Ph", "color": "Yellow", "rubies": 3, "lira": 33, "goods": 4, "bonus_cards": 0, "mosque_tiles": 0, "wheelbarrow_extensions": 3},
+        {"id": "Su", "color": "Green",  "rubies": 2, "lira": 6,  "goods": 8, "bonus_cards": 1, "mosque_tiles": 2, "wheelbarrow_extensions": 2}
+      ]
+    }
+  ]
+}

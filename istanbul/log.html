@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game log · Istanbul · Game Stats</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+</head><body>
+<main>
+  <h1>Game log</h1>
+  <p class="lede" id="lede"></p>
+  <div class="toolbar">
+    <label>Show games with <select id="who"><option value="">everyone</option></select></label>
+  </div>
+  <div id="log"></div>
+</main>
+<script src="data.js"></script><script src="common.js"></script>
+<script>
+renderChrome('log');
+const who=document.getElementById('who');
+ORDER.forEach(id=>who.insertAdjacentHTML('beforeend','<option value="'+esc(id)+'">'+esc(NAME(id))+' ('+D.players[id].games+')</option>'));
+const i=D.insights, [a,b]=i.date_range;
+document.getElementById('lede').textContent='Every Istanbul game, newest first: '+i.n_games+' game'+(i.n_games===1?'':'s')+(a===b?' on '+fmtDate(a,false):' since '+fmtDate(a,false))+'. Players are the columns, in finishing order. NA means that number was not recorded, and it is not a zero.';
+
+const ROWS=[
+  ['Rubies','rubies','total'],
+  ['Lira left','lira',''],
+  ['Goods left','goods',''],
+  ['Bonus cards left','bonus_cards',''],
+  ['Mosque tiles','mosque_tiles',''],
+  ['Wheelbarrow extensions','wheelbarrow_extensions',''],
+  ['Finish','pos','sub'],
+];
+function sheet(g){
+  const ps=[...g.players].sort((x,y)=>(x.pos??99)-(y.pos??99));
+  const body=ROWS.map(([label,key,cls])=>'<tr class="'+cls+'"><td>'+label+'</td>'+ps.map(p=>'<td'+(p.win?' class="win-col"':'')+'>'+(key==='pos'?(p.pos?ord(p.pos):na()):num(p[key]))+'</td>').join('')+'</tr>').join('');
+  return '<div class="tablewrap"><table><thead><tr><th></th>'+ps.map(p=>'<th class="'+(p.color?'piece-'+p.color.toLowerCase():'')+'">'+(p.win?'🏆 ':'')+headLink(p.id)+pieceLabel(p.color)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+}
+function gameCard(g){
+  const scored=g.players.filter(p=>p.rubies!=null);
+  const top=Math.max(1,...scored.map(p=>p.rubies));
+  const ranked=[...g.players].sort((a,b)=>(a.pos??99)-(b.pos??99));
+  const ranks=ranked.map(p=>'<div class="rank '+(p.win?'win':'')+'">'+
+      '<div class="pos">'+(p.win?'🏆':(p.pos?ord(p.pos):'?'))+'</div>'+
+      '<div><div class="nm">'+plink(p.id)+'</div>'+
+        '<div class="bar-track"><div class="bar-fill" style="width:'+(p.rubies==null?0:Math.max(6,p.rubies/top*100))+'%;background:'+((PIECE[p.color]||{}).fill||'#2a5294')+';'+(p.color==='Yellow'?'border:1px solid #8a6a12;box-sizing:border-box':'')+'"></div></div></div>'+
+      '<div class="sc">'+num(p.rubies)+' 💎</div></div>').join('');
+  let how='';
+  if(g.decided_by==='shared') how=' · shared win';
+  else if(g.decided_by && g.decided_by!=='rubies') how=' · tied on rubies, won on '+TIE_LABEL[g.decided_by];
+  else if(g.win_margin!=null) how=' · won by '+g.win_margin+' rub'+(g.win_margin===1?'y':'ies');
+  const target=g.ruby_target?' · ends at '+g.ruby_target+' rubies':'';
+  const notes=g.notes.length?'<div class="game-notes">📝 '+g.notes.map(n=>esc(NAMEIFY(n))).join(' ')+'</div>':'';
+  return '<article class="card game" id="game-'+g.no+'" data-players="'+g.players.map(p=>p.id).join('|')+'">'+
+    '<div class="game-head"><a class="game-no" href="#game-'+g.no+'">#'+g.no+'</a><span class="game-date">'+fmtDate(g.date)+'</span>'+
+      '<span class="game-meta">'+g.n+' players'+target+how+'</span></div>'+
+    '<div class="ranks">'+ranks+'</div>'+
+    sheet(g)+notes+'</article>';
+}
+function render(){
+  const f=who.value, games=[...D.games].reverse().filter(g=>!f||g.players.some(p=>p.id===f));
+  let html='', cur=null;
+  const counts={}; games.forEach(g=>{const m=g.date.slice(0,7);counts[m]=(counts[m]||0)+1;});
+  for(const g of games){const m=g.date.slice(0,7);
+    if(m!==cur){cur=m;html+='<div class="month">'+fmtMonth(m)+' <small>'+counts[m]+' game'+(counts[m]>1?'s':'')+'</small></div>';}
+    html+=gameCard(g);}
+  document.getElementById('log').innerHTML=html||'<p class="lede">No games for that player.</p>';
+  if(location.hash){const el=document.querySelector(location.hash); if(el) el.scrollIntoView({block:'center'});}
+}
+who.onchange=render; render();
+</script></body></html>

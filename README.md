@@ -1,6 +1,6 @@
 # Game Stats
 
-Public stats for our home board-game group. Cascadia is at the site root. Catan is at `catan/`. Both are plain HTML/CSS/JS (Chart.js is vendored in `vendor/`). The header on every page links the two games.
+Public stats for our home board-game group. Cascadia is at the site root. Catan is at `catan/` and Istanbul is at `istanbul/`. All three are plain HTML/CSS/JS (Chart.js is vendored in `vendor/`). The header on every page links all three games.
 
 ## Cascadia
 
@@ -26,4 +26,17 @@ cd catan/data
 python3 make_site_data.py               # rewrites ../data.js and ../data.json
 ```
 
-Preview: `python3 -m http.server 8765` in the repo root, then open `/` or `/catan/`.
+Preview: `python3 -m http.server 8765` in the repo root, then open `/`, `/catan/` or `/istanbul/`.
+
+## Istanbul
+
+Leaderboard (wins, average and best rubies, average finish, records, head-to-head), player stats (rubies by game, category averages, every game with its color) and the game log, where each game is a table with players as columns.
+
+One object in `istanbul/data/games.json` is one game. Player ids are the same initials as Cascadia (`data/players.json`, so Ni is Nimi), and `color` is that player's color in that game. Each player has `rubies`, `lira`, `goods`, `bonus_cards`, `mosque_tiles` and `wheelbarrow_extensions`. Use `null` for a number that was not recorded: the site shows NA and does not treat it as zero.
+
+The winner is computed from the data: most rubies wins, and ties break on most lira left, then most goods left, then most bonus cards left. Players still level after that share the win. Add `"winner": "<id>"` to a game only to override that result. A 3-player game ends once someone reaches 5 rubies.
+
+```
+cd istanbul/data
+python3 make_site_data.py               # rewrites ../data.js and ../data.json
+```

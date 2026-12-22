@@ -1,0 +1,446 @@
+{
+  "generated_from": "istanbul/data/games.json",
+  "names": {
+    "Ph": "Phani",
+    "Ni": "Nimi",
+    "Sh": "Shyam",
+    "Si": "Sindhu",
+    "Ma": "Maruthi",
+    "Su": "Sunita",
+    "Ri": "Richa",
+    "Ac": "Achyuth",
+    "Ra": "Ram",
+    "Ro": "Rohan",
+    "Pr": "Praveen",
+    "Va": "Varshini"
+  },
+  "ruby_target": {
+    "2": 6,
+    "3": 5,
+    "4": 5,
+    "5": 5
+  },
+  "tiebreak_order": [
+    "rubies",
+    "lira",
+    "goods",
+    "bonus_cards"
+  ],
+  "group": {
+    "avg": {
+      "rubies": 3.33,
+      "lira": 13.67,
+      "goods": 4.0,
+      "bonus_cards": 0.33,
+      "mosque_tiles": 1.33,
+      "wheelbarrow_extensions": 1.67,
+      "pos": 2.0
+    }
+  },
+  "games": [
+    {
+      "no": 1,
+      "id": "2026-12-22",
+      "date": "2026-12-22",
+      "n": 3,
+      "winners": [
+        "Ni"
+      ],
+      "winner_override": false,
+      "win_margin": 2,
+      "decided_by": "rubies",
+      "ruby_target": 5,
+      "reached_target": true,
+      "notes": [],
+      "players": [
+        {
+          "id": "Ni",
+          "color": "Red",
+          "rubies": 5,
+          "lira": 2,
+          "goods": 0,
+          "bonus_cards": 0,
+          "mosque_tiles": 2,
+          "wheelbarrow_extensions": 0,
+          "pos": 1,
+          "win": true,
+          "ruby_margin": 2
+        },
+        {
+          "id": "Ph",
+          "color": "Yellow",
+          "rubies": 3,
+          "lira": 33,
+          "goods": 4,
+          "bonus_cards": 0,
+          "mosque_tiles": 0,
+          "wheelbarrow_extensions": 3,
+          "pos": 2,
+          "win": false,
+          "ruby_margin": -2
+        },
+        {
+          "id": "Su",
+          "color": "Green",
+          "rubies": 2,
+          "lira": 6,
+          "goods": 8,
+          "bonus_cards": 1,
+          "mosque_tiles": 2,
+          "wheelbarrow_extensions": 2,
+          "pos": 3,
+          "win": false,
+          "ruby_margin": -3
+        }
+      ]
+    }
+  ],
+  "players": {
+    "Ni": {
+      "id": "Ni",
+      "name": "Nimi",
+      "games": 1,
+      "wins": 1,
+      "win_pct": 100.0,
+      "avg_rubies": 5.0,
+      "best_rubies": 5,
+      "best_game": {
+        "no": 1,
+        "date": "2026-12-22",
+        "rubies": 5,
+        "pos": 1,
+        "n": 3,
+        "win": true
+      },
+      "avg_pos": 1.0,
+      "first_date": "2026-12-22",
+      "last_date": "2026-12-22",
+      "colors": [
+        "Red"
+      ],
+      "series": [
+        {
+          "no": 1,
+          "date": "2026-12-22",
+          "rubies": 5,
+          "pos": 1,
+          "n": 3,
+          "win": true
+        }
+      ],
+      "avg": {
+        "rubies": 5.0,
+        "lira": 2.0,
+        "goods": 0.0,
+        "bonus_cards": 0.0,
+        "mosque_tiles": 2.0,
+        "wheelbarrow_extensions": 0.0,
+        "pos": 1.0
+      },
+      "n": {
+        "rubies": 1,
+        "lira": 1,
+        "goods": 1,
+        "bonus_cards": 1,
+        "mosque_tiles": 1,
+        "wheelbarrow_extensions": 1,
+        "pos": 1
+      },
+      "max": {
+        "rubies": {
+          "value": 5,
+          "no": 1
+        },
+        "lira": {
+          "value": 2,
+          "no": 1
+        },
+        "goods": {
+          "value": 0,
+          "no": 1
+        },
+        "bonus_cards": {
+          "value": 0,
+          "no": 1
+        },
+        "mosque_tiles": {
+          "value": 2,
+          "no": 1
+        },
+        "wheelbarrow_extensions": {
+          "value": 0,
+          "no": 1
+        }
+      },
+      "h2h": {
+        "Ph": {
+          "w": 1,
+          "l": 0,
+          "t": 0,
+          "games": 1
+        },
+        "Su": {
+          "w": 1,
+          "l": 0,
+          "t": 0,
+          "games": 1
+        }
+      }
+    },
+    "Ph": {
+      "id": "Ph",
+      "name": "Phani",
+      "games": 1,
+      "wins": 0,
+      "win_pct": 0.0,
+      "avg_rubies": 3.0,
+      "best_rubies": 3,
+      "best_game": {
+        "no": 1,
+        "date": "2026-12-22",
+        "rubies": 3,
+        "pos": 2,
+        "n": 3,
+        "win": false
+      },
+      "avg_pos": 2.0,
+      "first_date": "2026-12-22",
+      "last_date": "2026-12-22",
+      "colors": [
+        "Yellow"
+      ],
+      "series": [
+        {
+          "no": 1,
+          "date": "2026-12-22",
+          "rubies": 3,
+          "pos": 2,
+          "n": 3,
+          "win": false
+        }
+      ],
+      "avg": {
+        "rubies": 3.0,
+        "lira": 33.0,
+        "goods": 4.0,
+        "bonus_cards": 0.0,
+        "mosque_tiles": 0.0,
+        "wheelbarrow_extensions": 3.0,
+        "pos": 2.0
+      },
+      "n": {
+        "rubies": 1,
+        "lira": 1,
+        "goods": 1,
+        "bonus_cards": 1,
+        "mosque_tiles": 1,
+        "wheelbarrow_extensions": 1,
+        "pos": 1
+      },
+      "max": {
+        "rubies": {
+          "value": 3,
+          "no": 1
+        },
+        "lira": {
+          "value": 33,
+          "no": 1
+        },
+        "goods": {
+          "value": 4,
+          "no": 1
+        },
+        "bonus_cards": {
+          "value": 0,
+          "no": 1
+        },
+        "mosque_tiles": {
+          "value": 0,
+          "no": 1
+        },
+        "wheelbarrow_extensions": {
+          "value": 3,
+          "no": 1
+        }
+      },
+      "h2h": {
+        "Ni": {
+          "w": 0,
+          "l": 1,
+          "t": 0,
+          "games": 1
+        },
+        "Su": {
+          "w": 1,
+          "l": 0,
+          "t": 0,
+          "games": 1
+        }
+      }
+    },
+    "Su": {
+      "id": "Su",
+      "name": "Sunita",
+      "games": 1,
+      "wins": 0,
+      "win_pct": 0.0,
+      "avg_rubies": 2.0,
+      "best_rubies": 2,
+      "best_game": {
+        "no": 1,
+        "date": "2026-12-22",
+        "rubies": 2,
+        "pos": 3,
+        "n": 3,
+        "win": false
+      },
+      "avg_pos": 3.0,
+      "first_date": "2026-12-22",
+      "last_date": "2026-12-22",
+      "colors": [
+        "Green"
+      ],
+      "series": [
+        {
+          "no": 1,
+          "date": "2026-12-22",
+          "rubies": 2,
+          "pos": 3,
+          "n": 3,
+          "win": false
+        }
+      ],
+      "avg": {
+        "rubies": 2.0,
+        "lira": 6.0,
+        "goods": 8.0,
+        "bonus_cards": 1.0,
+        "mosque_tiles": 2.0,
+        "wheelbarrow_extensions": 2.0,
+        "pos": 3.0
+      },
+      "n": {
+        "rubies": 1,
+        "lira": 1,
+        "goods": 1,
+        "bonus_cards": 1,
+        "mosque_tiles": 1,
+        "wheelbarrow_extensions": 1,
+        "pos": 1
+      },
+      "max": {
+        "rubies": {
+          "value": 2,
+          "no": 1
+        },
+        "lira": {
+          "value": 6,
+          "no": 1
+        },
+        "goods": {
+          "value": 8,
+          "no": 1
+        },
+        "bonus_cards": {
+          "value": 1,
+          "no": 1
+        },
+        "mosque_tiles": {
+          "value": 2,
+          "no": 1
+        },
+        "wheelbarrow_extensions": {
+          "value": 2,
+          "no": 1
+        }
+      },
+      "h2h": {
+        "Ni": {
+          "w": 0,
+          "l": 1,
+          "t": 0,
+          "games": 1
+        },
+        "Ph": {
+          "w": 0,
+          "l": 1,
+          "t": 0,
+          "games": 1
+        }
+      }
+    }
+  },
+  "insights": {
+    "n_games": 1,
+    "n_rows": 3,
+    "date_range": [
+      "2026-12-22",
+      "2026-12-22"
+    ],
+    "most_rubies": [
+      {
+        "player": "Ni",
+        "value": 5,
+        "no": 1,
+        "date": "2026-12-22"
+      }
+    ],
+    "most_lira": [
+      {
+        "player": "Ph",
+        "value": 33,
+        "no": 1,
+        "date": "2026-12-22"
+      }
+    ],
+    "most_goods": [
+      {
+        "player": "Su",
+        "value": 8,
+        "no": 1,
+        "date": "2026-12-22"
+      }
+    ],
+    "most_mosque_tiles": [
+      {
+        "player": "Ni",
+        "value": 2,
+        "no": 1,
+        "date": "2026-12-22"
+      },
+      {
+        "player": "Su",
+        "value": 2,
+        "no": 1,
+        "date": "2026-12-22"
+      }
+    ],
+    "tiebreaks": 0,
+    "rivalries": [
+      {
+        "a": "Ni",
+        "b": "Ph",
+        "games": 1,
+        "a_wins": 1,
+        "b_wins": 0,
+        "ties": 0
+      },
+      {
+        "a": "Ni",
+        "b": "Su",
+        "games": 1,
+        "a_wins": 1,
+        "b_wins": 0,
+        "ties": 0
+      },
+      {
+        "a": "Ph",
+        "b": "Su",
+        "games": 1,
+        "a_wins": 1,
+        "b_wins": 0,
+        "ties": 0
+      }
+    ]
+  }
+}

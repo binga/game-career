@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Player · Istanbul · Game Stats</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+</head><body>
+<main>
+  <div class="chips" id="chips"></div>
+  <h1 id="title"></h1>
+  <p class="lede" id="sub"></p>
+  <div class="grid stats" id="cards"></div>
+
+  <h2>📈 Rubies in every game</h2>
+  <div class="card">
+    <div id="trend"></div>
+    <div class="chartbox"><canvas id="line"></canvas></div>
+    <p class="legend-note">Games in date order. Gold dots are wins.</p>
+  </div>
+
+  <h2>📊 Category averages</h2>
+  <p class="lede" id="catnote"></p>
+  <div class="card"><div class="chartbox sm"><canvas id="catsChart"></canvas></div></div>
+  <div class="card" style="margin-top:14px"><div class="tablewrap"><table id="cats"><thead><tr>
+    <th>Category</th><th>Avg</th><th>Best</th><th>Games</th><th>vs group</th>
+  </tr></thead><tbody></tbody></table></div>
+  <p class="legend-note" id="catfoot"></p></div>
+
+  <h2>📜 Every game</h2>
+  <div class="card"><div class="tablewrap"><table id="games"><thead><tr>
+    <th>Game</th><th>Date</th><th>Color</th><th>Rubies</th><th>Lira left</th><th>Goods left</th><th>Bonus cards left</th><th>Mosque tiles</th><th>Extensions</th><th>Finish</th>
+  </tr></thead><tbody></tbody></table></div></div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>⚔️ Head-to-head</h3><p class="muted" style="font-size:.85rem;margin:0 0 6px">Who finished higher in games you both played.</p>
+      <div class="tablewrap"><table id="h2h"><thead><tr><th>Opponent</th><th>Games</th><th>Ahead</th><th>Behind</th><th>Tied</th><th>Record</th></tr></thead><tbody></tbody></table></div></div>
+    <div class="card" id="bestcard"></div>
+  </div>
+</main>
+<script src="../vendor/chart.umd.min.js"></script><script src="data.js"></script><script src="common.js"></script>
+<script>
+renderChrome('player');
+let id=new URLSearchParams(location.search).get('p'); if(!D.players[id]) id=ORDER[0];
+const P=D.players[id], c=COLOR(id);
+document.title=NAME(id)+' · Istanbul · Game Stats';
+document.getElementById('chips').innerHTML=ORDER.map(x=>chip(x, x===id)).join('');
+document.getElementById('title').innerHTML=swatchHtml(pieceKey(id))+esc(NAME(id));
+const mine=D.games.filter(g=>g.players.some(p=>p.id===id)).map(g=>({g, me:g.players.find(p=>p.id===id)}));
+const when=P.games===1?'1 game, on '+fmtDate(P.first_date):P.first_date===P.last_date?P.games+' games on '+fmtDate(P.first_date,false):P.games+' games from '+fmtDate(P.first_date,false)+' to '+fmtDate(P.last_date,false);
+document.getElementById('sub').textContent=when+(P.colors.length?', playing '+joinAnd(P.colors)+'.':'.');
+const cards=[['Games',P.games,''],['Wins',P.wins,'most rubies, then tie-breakers'],['Win %',pct(P.win_pct),''],['Avg rubies',fx(P.avg_rubies),'per game'],
+  ['Best rubies', P.best_game?'<a href="log.html#game-'+P.best_game.no+'">'+P.best_rubies+'</a>':num(P.best_rubies), P.best_game?'game #'+P.best_game.no:''],
+  ['Avg finish', fx(P.avg_pos,2), '1 = first'],
+  ['Avg lira left', fx(P.avg.lira), 'first tie-breaker'],
+  ['Avg goods left', fx(P.avg.goods), 'second tie-breaker']];
+document.getElementById('cards').innerHTML=cards.map(([k,v,s])=>'<div class="stat"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>').join('');
+
+const few=P.games<5;
+document.getElementById('trend').innerHTML='<span class="trend '+(few?'flat':'')+'">'+(few?'→ ':'↗ ')+(P.games===1?'Only 1 game, too few for a trend':few?'Only '+P.games+' games, too few for a trend':'Rubies by game')+'</span>';
+const S=P.series;
+const yellow=pieceKey(id)==='Yellow';
+new Chart(document.getElementById('line'),{type:'line',data:{labels:S.map((s,i)=>'G'+(i+1)),datasets:[
+  {label:'Rubies',data:S.map(s=>s.rubies),tension:.2,borderColor:yellow?'#8a6a12':c,backgroundColor:c,borderWidth:3,
+   pointRadius:S.map(s=>s.win?7:5),pointBackgroundColor:S.map(s=>s.win?'#c9a227':c),
+   pointBorderColor:'#1c2330',pointBorderWidth:2}]},
+  options:{plugins:{tooltip:{callbacks:{title:it=>{const s=S[it[0].dataIndex];return 'Game '+(it[0].dataIndex+1)+' (log #'+s.no+') · '+fmtDate(s.date,false);},
+    afterTitle:it=>{const s=S[it[0].dataIndex];return (s.win?'🏆 Won':ord(s.pos)+' of '+s.n);}}}},
+   scales:{y:{beginAtZero:true,suggestedMax:6,ticks:{precision:0},title:{display:true,text:'Rubies'}},x:{offset:S.length<3,ticks:{autoSkip:true,maxRotation:0}}}}});
+
+const CATS=[
+  ['rubies','Rubies'],
+  ['lira','Lira left'],
+  ['goods','Goods left'],
+  ['bonus_cards','Bonus cards left'],
+  ['mosque_tiles','Mosque tiles'],
+  ['wheelbarrow_extensions','Wheelbarrow extensions'],
+];
+new Chart(document.getElementById('catsChart'),{type:'bar',data:{labels:CATS.map(k=>k[1]),datasets:[
+  {label:NAME(id),data:CATS.map(k=>P.avg[k[0]]),backgroundColor:yellow?'#e3b23c':c,borderColor:yellow?'#8a6a12':c,borderWidth:yellow?1.5:0,borderRadius:6},
+  {label:'Group avg',data:CATS.map(k=>D.group.avg[k[0]]),backgroundColor:'#e9dcc0',borderColor:'#b9a67c',borderWidth:1,borderRadius:6}]},
+  options:{plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true},x:{ticks:{maxRotation:0,font:{size:innerWidth<640?10:12}}}}}});
+
+function edge(k){ const a=P.avg[k], b=D.group.avg[k]; return (a==null||b==null)?null:a-b; }
+document.querySelector('#cats tbody').innerHTML=CATS.map(([k,label])=>{
+  const m=P.max[k], n=P.n[k];
+  const best=m?'<a href="log.html#game-'+m.no+'" title="Game #'+m.no+'">'+m.value+'</a>':na();
+  const dot=n>0&&n<P.games?'<span class="note-dot" title="Not recorded in every game">●</span>':'';
+  return '<tr><td>'+label+'</td><td><b>'+fx(P.avg[k])+'</b></td><td>'+best+'</td><td>'+n+dot+'</td><td class="'+(edge(k)>0?'up':edge(k)<0?'down':'')+'">'+sgn(edge(k))+'</td></tr>';
+}).join('');
+document.getElementById('catnote').textContent='Average and best in each category across '+P.games+' game'+(P.games>1?'s':'')+'.'+(P.games<5?' Small sample, so treat the comparison lightly.':'');
+document.getElementById('catfoot').textContent='Avg and Best count only the games where that number was recorded, so a missing number is not a zero. The group average is over every scoresheet.';
+
+document.querySelector('#games tbody').innerHTML=[...mine].reverse().map(({g,me})=>'<tr><td><a href="log.html#game-'+g.no+'">#'+g.no+'</a></td><td>'+fmtDate(g.date,false)+'</td>'+
+  '<td>'+(me.color?swatchHtml(me.color)+esc(me.color):na())+'</td><td><b>'+num(me.rubies)+'</b></td><td>'+num(me.lira)+'</td><td>'+num(me.goods)+'</td><td>'+num(me.bonus_cards)+'</td><td>'+num(me.mosque_tiles)+'</td><td>'+num(me.wheelbarrow_extensions)+'</td>'+
+  '<td>'+(me.win?'🏆 ':'')+(me.pos?ord(me.pos)+' of '+g.n:na())+'</td></tr>').join('');
+
+const h2h=Object.entries(P.h2h);
+document.querySelector('#h2h tbody').innerHTML=h2h.length?h2h.map(([o,r])=>'<tr><td>'+plink(o)+'</td><td>'+r.games+'</td><td>'+r.w+'</td><td>'+r.l+'</td><td>'+r.t+'</td>'+
+  '<td class="'+(r.w>r.l?'up':r.w<r.l?'down':'')+'"><b>'+(r.w>r.l?'Leads':r.w<r.l?'Trails':'Even')+'</b></td></tr>').join('')
+  :'<tr><td colspan="6">No shared games yet.</td></tr>';
+
+const bg=D.games.find(x=>x.no===P.best_game.no), me=bg.players.find(x=>x.id===id);
+document.getElementById('bestcard').innerHTML='<h3>⭐ Best game</h3><div class="big">'+me.rubies+' 💎</div>'+
+  '<p>'+fmtDate(bg.date)+' · '+(me.win?'🏆 won':ord(me.pos)+' of '+bg.n)+(me.color?' · '+esc(me.color):'')+'</p>'+
+  '<p class="muted">Lira left '+num(me.lira)+' · Goods left '+num(me.goods)+' · Bonus cards left '+num(me.bonus_cards)+'</p>'+
+  '<p class="muted">Mosque tiles '+num(me.mosque_tiles)+' · Wheelbarrow extensions '+num(me.wheelbarrow_extensions)+'</p>'+
+  '<p><a href="log.html#game-'+bg.no+'">Open the full game →</a></p>';
+</script></body></html>
