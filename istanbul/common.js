@@ -59,7 +59,7 @@ function renderChrome(active){
   const page = {leaderboard:'index.html', player:'player.html', log:'log.html'}[active] || 'index.html';
   document.body.insertAdjacentHTML('afterbegin', '<header class="site"><div class="bar">'+
     '<a class="brand" href="index.html"><span class="hex">💎</span>Game Stats</a>'+
-    '<nav class="games" aria-label="Games"><a href="../'+page+'">Cascadia</a><a href="../catan/'+page+'">Catan</a><a href="'+page+'" class="active">Istanbul</a></nav>'+
+    '<nav class="games" aria-label="Games"><a href="../'+page+'">Cascadia</a><a href="../catan/'+page+'">Catan</a><a href="'+page+'" class="active">Istanbul</a><a href="../jaipur/'+page+'">Jaipur</a></nav>'+
     '<nav class="main">'+nav.map(([h,t,k])=>'<a href="'+h+'" class="'+(k===active?'active':'')+'">'+t+'</a>').join('')+'</nav></div></header>');
   const i=D.insights, [a,b]=i.date_range;
   const when = a===b ? fmtDate(a,false) : fmtDate(a,false)+' to '+fmtDate(b,false);

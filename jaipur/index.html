@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Stats · Jaipur · Leaderboard</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐪</text></svg>">
+</head><body>
+<main>
+  <h1>Leaderboard</h1>
+  <p class="lede" id="lede"></p>
+  <div class="tablewrap"><table class="sortable" id="lb"><thead><tr>
+    <th data-k="name" data-t="s">Player</th>
+    <th data-k="wins" title="Matches won">Wins</th>
+    <th data-k="games" title="Matches played">Matches</th>
+    <th data-k="win_pct" title="Wins divided by matches">Win %</th>
+    <th data-k="round_wins" title="Rounds won">Round wins</th>
+    <th data-k="avg_total" title="Average total points across the rounds that were played">Avg total</th>
+    <th data-k="best_total" title="Highest match total">Best total</th>
+    <th data-k="camels" title="Camel tokens taken">🐪</th>
+    <th data-k="avg_round" title="Average score in a round">Avg round</th>
+  </tr></thead><tbody></tbody></table></div>
+  <p class="legend-note">Ranked by wins, then average total. Jaipur is best of 3 rounds: first to 2 round wins takes the match. Round scores include the 5-point camel token. Best total links to that match. 🐪 is camel tokens taken.</p>
+
+  <h2>🏆 Wins and average total</h2>
+  <div class="card"><div class="chartbox"><canvas id="c"></canvas></div></div>
+
+  <h2>📌 Records</h2>
+  <div class="grid jai-heads" id="heads"></div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>⚔️ Head-to-head</h3>
+      <p class="muted" style="font-size:.85rem;margin:0 0 6px">Match record, then rounds won, when both played.</p>
+      <div class="tablewrap"><table id="riv"><thead><tr><th>Pair</th><th>Matches</th><th>Record</th><th>Rounds</th></tr></thead><tbody></tbody></table></div></div>
+    <div class="card"><h3>🐪 How matches ended</h3><p id="endtxt" style="margin-top:0"></p>
+      <div class="tablewrap"><table id="ends"><thead><tr><th>Match</th><th>Winner</th><th>Rounds</th><th>Totals</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+</main>
+<script src="../vendor/chart.umd.min.js"></script><script src="data.js"></script><script src="common.js"></script>
+<script>
+renderChrome('leaderboard');
+const I=D.insights;
+const glink=(no,txt)=>'<a href="log.html#game-'+no+'">'+txt+'</a>';
+{
+  const n=I.n_games, [a,b]=I.date_range;
+  const span = a===b ? fmtDate(a,false) : fmtDate(a,false)+' to '+fmtDate(b,false);
+  document.getElementById('lede').textContent = n===1
+    ? 'One match so far, on '+fmtDate(a)+'. Tap a column to sort, tap a name for that player\'s page.'
+    : n+' matches, '+span+'. Tap a column to sort, tap a name for that player\'s page.';
+  const rows=Object.values(D.players).map(p=>({...p,name:NAME(p.id)}));
+  const rank=(a,b)=>b.wins-a.wins||(b.avg_total??-1)-(a.avg_total??-1)||a.name.localeCompare(b.name);
+  let sortK='wins', asc=false;
+  const tb=document.querySelector('#lb tbody');
+  function draw(){
+    rows.sort((a,b)=>{const x=a[sortK],y=b[sortK]; let r=typeof x==='string'?x.localeCompare(y):((x??-1e9)-(y??-1e9)); if(!asc) r=-r; return r||rank(a,b);});
+    tb.innerHTML=rows.map(p=>'<tr><td>'+plink(p.id)+'</td><td>'+p.wins+'</td><td>'+p.games+'</td><td>'+pct(p.win_pct)+'</td>'+
+      '<td>'+p.round_wins+'</td><td><b>'+fx(p.avg_total)+'</b></td><td>'+(p.best_game?'<a href="log.html#game-'+p.best_game.no+'">'+p.best_total+'</a>':num(p.best_total))+'</td>'+
+      '<td>'+num(p.camels)+'</td><td>'+fx(p.avg_round)+'</td></tr>').join('');
+    document.querySelectorAll('#lb th').forEach(th=>{th.className=th.dataset.k===sortK?(asc?'sorted-asc':'sorted-desc'):'';});
+  }
+  document.querySelectorAll('#lb th').forEach(th=>th.onclick=()=>{const k=th.dataset.k; if(k===sortK) asc=!asc; else {sortK=k; asc=!!(th.dataset.asc||th.dataset.t==='s');} draw();});
+  draw();
+  const ids=[...rows].sort(rank).map(p=>p.id);
+  const maxT=Math.max(...ids.map(id=>D.players[id].avg_total??0));
+  const wins=ids.map(id=>D.players[id].wins);
+  new Chart(document.getElementById('c'),{data:{labels:ids.map(NAME),datasets:[
+    {type:'bar',label:'Wins',data:wins,backgroundColor:ids.map(COLOR),borderRadius:6,yAxisID:'y'},
+    {type:'bar',label:'Matches played',data:ids.map(id=>D.players[id].games),backgroundColor:'#e9dcc0',borderColor:'#b9a67c',borderWidth:1,borderRadius:6,yAxisID:'y'},
+    {type:'line',label:'Average total',data:ids.map(id=>D.players[id].avg_total),borderColor:'#c45c26',backgroundColor:'#c45c26',pointRadius:6,pointBorderColor:'#2c2416',pointBorderWidth:1,yAxisID:'y2'}]},
+    options:{scales:{y:{beginAtZero:true,ticks:{precision:0},title:{display:true,text:'Matches'}},y2:{position:'right',beginAtZero:true,suggestedMax:Math.ceil(maxT+10),grid:{drawOnChartArea:false},title:{display:true,text:'Avg total'}}}}});
+}
+{
+  function recordCard(title, rows, extra){
+    if(!rows||!rows.length) return '';
+    const who=rows.map(r=>plink(r.player)+' · '+glink(r.no, fmtDate(r.date,false))+(r.round?' · round '+r.round:'')).join('<br>');
+    return '<div class="card insight"><div class="k">'+title+'</div><div class="big">'+rows[0].value+(extra||'')+'</div><p class="muted" style="font-size:.9rem">'+who+'</p></div>';
+  }
+  const closest=I.closest_round;
+  const closestCard=closest
+    ? '<div class="card insight"><div class="k">Closest round</div><div class="big">'+closest.margin+' pt'+(closest.margin===1?'':'s')+'</div><p class="muted" style="font-size:.9rem">'+
+      (closest.winners.map(plink).join(', ')||'Tied')+' · round '+closest.round+' · '+glink(closest.no, fmtDate(closest.date,false))+'</p></div>'
+    : '';
+  document.getElementById('heads').innerHTML=[
+    recordCard('Highest match total', I.highest_total),
+    recordCard('Highest round score', I.highest_round),
+    recordCard('Most camel tokens', I.most_camels, ' 🐪'),
+    closestCard,
+  ].join('');
+  document.querySelector('#riv tbody').innerHTML=I.rivalries.length?I.rivalries.map(r=>{const lead=r.a_wins===r.b_wins?'even':(r.a_wins>r.b_wins?r.a:r.b);
+    return '<tr><td>'+plink(r.a)+' vs '+plink(r.b)+'</td><td>'+r.games+'</td><td>'+r.a_wins+' to '+r.b_wins+(r.ties?', '+r.ties+' tied':'')+' '+(lead==='even'?'<span class="pill">even</span>':badge(lead)+' leads')+'</td><td>'+r.a_rounds+'–'+r.b_rounds+'</td></tr>';}).join('')
+    :'<tr><td colspan="4">No shared matches yet.</td></tr>';
+  document.querySelector('#ends tbody').innerHTML=[...D.games].reverse().map(g=>{
+    const totals=g.players.map(p=>NAME(p.id)+' '+num(p.total)).join(' · ');
+    const rounds=g.players.map(p=>p.round_wins).join('–');
+    return '<tr><td>'+glink(g.no,'#'+g.no)+' · '+fmtDate(g.date,false)+'</td><td>'+g.winners.map(badge).join(' ')+'</td><td>'+rounds+(g.sweep?' · sweep':'')+'</td><td>'+totals+'</td></tr>';
+  }).join('');
+  const sweeps=I.sweeps;
+  document.getElementById('endtxt').textContent=(I.n_games===1?'The one match so far ':(sweeps+' of '+I.n_games+' matches '))+
+    (I.n_games===1?(sweeps?'was a 2–0 sweep.':'went to a third round.'):(sweeps===1?'was a 2–0 sweep.':'were 2–0 sweeps.'))+
+    (I.n_games<5?' Small sample, so treat this lightly.':'');
+}
+</script></body></html>
