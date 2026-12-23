@@ -1,6 +1,6 @@
 # Game Stats
 
-Public stats for our home board-game group. Cascadia is at the site root. Catan is at `catan/` and Istanbul is at `istanbul/`. All three are plain HTML/CSS/JS (Chart.js is vendored in `vendor/`). The header on every page links all three games.
+Public stats for our home board-game group. Cascadia is at the site root. Catan is at `catan/`, Istanbul is at `istanbul/`, and Jaipur is at `jaipur/`. All four are plain HTML/CSS/JS (Chart.js is vendored in `vendor/`). The header on every page links all four games.
 
 ## Cascadia
 
@@ -26,7 +26,7 @@ cd catan/data
 python3 make_site_data.py               # rewrites ../data.js and ../data.json
 ```
 
-Preview: `python3 -m http.server 8765` in the repo root, then open `/`, `/catan/` or `/istanbul/`.
+Preview: `python3 -m http.server 8765` in the repo root, then open `/`, `/catan/`, `/istanbul/` or `/jaipur/`.
 
 ## Istanbul
 
@@ -38,5 +38,18 @@ The winner is computed from the data: most rubies wins, and ties break on most l
 
 ```
 cd istanbul/data
+python3 make_site_data.py               # rewrites ../data.js and ../data.json
+```
+
+## Jaipur
+
+Leaderboard (wins, round wins, average and best totals, camel tokens), player stats (match totals, round scores, camel tokens, head-to-head) and the game log, where each match shows round-by-round scores and who took the camel token.
+
+One object in `jaipur/data/games.json` is one match. Jaipur is 2 players, best of 3 rounds. Player ids are the same initials as Cascadia (`data/players.json`, so Ni is Nimi). Each round has `scores` keyed by player id, and `camel` is the player who took the 5-point camel token. Round scores include that camel token. Omit round 3 when one player already won the first two rounds. Use `null` for a number that was not recorded: the site shows NA and does not treat it as zero.
+
+The winner is computed from the data: the first player to 2 round wins. Add `"winner": "<id>"` to a match only to override that result. If a round's scores are tied, record `"winner"` on that round.
+
+```
+cd jaipur/data
 python3 make_site_data.py               # rewrites ../data.js and ../data.json
 ```

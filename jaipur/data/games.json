@@ -1,0 +1,16 @@
+{
+  "_comment": "One object in games is one Jaipur match. Jaipur is 2 players, best of 3 rounds. Player ids are the initials in data/players.json (Ni is Nimi). Each round lists scores keyed by player id, and camel is the player who took the 5-point camel token (null if not recorded). Round scores include the camel token. Omit round 3 when one player already won the first two rounds. The match winner is the first to 2 round wins, computed by make_site_data.py; set winner to a player id only to record an override. Use null for a score that was not recorded: the site shows NA and does not treat it as zero. After editing, run: python3 make_site_data.py",
+  "games": [
+    {
+      "date": "2026-12-23",
+      "players": [
+        {"id": "Ni"},
+        {"id": "Su"}
+      ],
+      "rounds": [
+        {"scores": {"Ni": 71, "Su": 59}, "camel": "Su"},
+        {"scores": {"Ni": 79, "Su": 72}, "camel": "Su"}
+      ]
+    }
+  ]
+}
