@@ -211,6 +211,13 @@ g(12,'c1r1','20-12-2026','2026-12-20','clear',[
  P('Su',[13,10,12,15,10],60,[(3,0),(6,1),(7,2),(4,0),(5,3)],31,3,94)],
  notes=['Single pad from the photo uploaded on 20 Dec 2026.'])
 
+g(13,'c1r1','26-12-2026','2026-12-26','clear',[
+ P('Ri',[20,9,6,11,14],60,[(8,3),(6,1),(4,0),(4,0),(8,2)],36,3,99),
+ P('Su',[10,13,13,14,7],57,[(5,0),(7,3),(7,0),(7,0),(3,0)],32,0,89),
+ P('Ph',[10,11,17,11,14],63,[(7,1),(5,0),(9,3),(8,3),(4,0)],40,2,105),
+ P('Ni',[10,11,17,14,5],57,[(6,0),(5,0),(8,1),(7,0),(8,2)],37,0,94)],
+ notes=['Single pad from the photo uploaded on 26 Dec 2026.'])
+
 out=[]
 issues=[]
 for i,gm in enumerate(G):
@@ -238,7 +245,7 @@ for i,gm in enumerate(G):
     tot={p['name']:p['total_written'] for p in players if p['total_written'] is not None}
     mx=max(tot.values()); winners=[n for n,v in tot.items() if v==mx]
     out.append(dict(id=gid,date=gm['iso'],date_raw=gm['date_raw'],date_confidence=gm['date_conf'],date_prefix_text=gm['prefix'],
-        source_photo=['photo1.jpg (c1a15e34….jpg)','photo2.jpg (01M5SFKR….jpg)','photo upload 25 Oct 2026 (single pad)','photo upload 27 Oct 2026 (single pad)','photo upload 7 Nov 2026 (single pad)','photo upload 9 Nov 2026 (single pad)','photo upload 5 Dec 2026 (single pad)','photo upload 10 Dec 2026 (single pad)','photo upload 13 Dec 2026 (single pad)','photo upload 14 Dec 2026 (single pad)','photo upload 18 Dec 2026 (single pad)','photo upload 20 Dec 2026 (single pad)'][gm['photo']-1],
+        source_photo=['photo1.jpg (c1a15e34….jpg)','photo2.jpg (01M5SFKR….jpg)','photo upload 25 Oct 2026 (single pad)','photo upload 27 Oct 2026 (single pad)','photo upload 7 Nov 2026 (single pad)','photo upload 9 Nov 2026 (single pad)','photo upload 5 Dec 2026 (single pad)','photo upload 10 Dec 2026 (single pad)','photo upload 13 Dec 2026 (single pad)','photo upload 14 Dec 2026 (single pad)','photo upload 18 Dec 2026 (single pad)','photo upload 20 Dec 2026 (single pad)','photo upload 26 Dec 2026 (single pad)'][gm['photo']-1],
         grid_position=dict(col=int(gm['pos'][1]),row=int(gm['pos'][3]),note='position in the photo as taken (landscape, pads sideways): col 1 = leftmost column of pads, row 1 = top'),
         crop=f"crops/p{gm['photo']}_{gm['pos']}.jpg", num_players=len(players), players=players,
         winners_by_written_total=winners, notes=gm['notes']))
