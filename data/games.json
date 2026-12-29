@@ -7169,6 +7169,198 @@
     "Ph"
    ],
    "game_no": 43
+  },
+  {
+   "id": "p14-c1r1",
+   "date": "2026-12-29",
+   "date_raw": "29-12-2026",
+   "date_confidence": "clear",
+   "date_prefix_text": null,
+   "source_photo": "photo upload 29 Dec 2026 (single pad)",
+   "grid_position": {
+    "col": 1,
+    "row": 1,
+    "note": "position in the photo as taken (landscape, pads sideways): col 1 = leftmost column of pads, row 1 = top"
+   },
+   "crop": "crops/p14_c1r1.jpg",
+   "num_players": 4,
+   "players": [
+    {
+     "name": "Ri",
+     "wildlife": {
+      "bear": 19,
+      "elk": 15,
+      "salmon": 10,
+      "hawk": 16,
+      "fox": 5
+     },
+     "habitats": {
+      "mountain": {
+       "corridor": 6,
+       "bonus": 2
+      },
+      "forest": {
+       "corridor": 7,
+       "bonus": 1
+      },
+      "prairie": {
+       "corridor": 5,
+       "bonus": 0
+      },
+      "wetland": {
+       "corridor": 4,
+       "bonus": 0
+      },
+      "river": {
+       "corridor": 6,
+       "bonus": 2
+      }
+     },
+     "wildlife_subtotal_written": 65,
+     "wildlife_subtotal_computed": 65,
+     "habitat_corridor_total": 28,
+     "habitat_bonus_total": 5,
+     "habitat_subtotal_written": 33,
+     "habitat_subtotal_computed": 33,
+     "nature_tokens": 2,
+     "total_written": 100,
+     "arithmetic_ok": true
+    },
+    {
+     "name": "Ph",
+     "wildlife": {
+      "bear": 4,
+      "elk": 11,
+      "salmon": 15,
+      "hawk": 25,
+      "fox": 5
+     },
+     "habitats": {
+      "mountain": {
+       "corridor": 6,
+       "bonus": 2
+      },
+      "forest": {
+       "corridor": 6,
+       "bonus": 0
+      },
+      "prairie": {
+       "corridor": 8,
+       "bonus": 0
+      },
+      "wetland": {
+       "corridor": 7,
+       "bonus": 0
+      },
+      "river": {
+       "corridor": 6,
+       "bonus": 2
+      }
+     },
+     "wildlife_subtotal_written": 60,
+     "wildlife_subtotal_computed": 60,
+     "habitat_corridor_total": 33,
+     "habitat_bonus_total": 4,
+     "habitat_subtotal_written": 37,
+     "habitat_subtotal_computed": 37,
+     "nature_tokens": 1,
+     "total_written": 98,
+     "arithmetic_ok": true
+    },
+    {
+     "name": "Ni",
+     "wildlife": {
+      "bear": 0,
+      "elk": 13,
+      "salmon": 15,
+      "hawk": 23,
+      "fox": 10
+     },
+     "habitats": {
+      "mountain": {
+       "corridor": 4,
+       "bonus": 0
+      },
+      "forest": {
+       "corridor": 6,
+       "bonus": 0
+      },
+      "prairie": {
+       "corridor": 11,
+       "bonus": 3
+      },
+      "wetland": {
+       "corridor": 8,
+       "bonus": 2
+      },
+      "river": {
+       "corridor": 3,
+       "bonus": 0
+      }
+     },
+     "wildlife_subtotal_written": 61,
+     "wildlife_subtotal_computed": 61,
+     "habitat_corridor_total": 32,
+     "habitat_bonus_total": 5,
+     "habitat_subtotal_written": 37,
+     "habitat_subtotal_computed": 37,
+     "nature_tokens": 1,
+     "total_written": 99,
+     "arithmetic_ok": true
+    },
+    {
+     "name": "Su",
+     "wildlife": {
+      "bear": 19,
+      "elk": 11,
+      "salmon": 12,
+      "hawk": 9,
+      "fox": 7
+     },
+     "habitats": {
+      "mountain": {
+       "corridor": 4,
+       "bonus": 0
+      },
+      "forest": {
+       "corridor": 9,
+       "bonus": 3
+      },
+      "prairie": {
+       "corridor": 8,
+       "bonus": 0
+      },
+      "wetland": {
+       "corridor": 8,
+       "bonus": 2
+      },
+      "river": {
+       "corridor": 3,
+       "bonus": 0
+      }
+     },
+     "wildlife_subtotal_written": 58,
+     "wildlife_subtotal_computed": 58,
+     "habitat_corridor_total": 32,
+     "habitat_bonus_total": 5,
+     "habitat_subtotal_written": 37,
+     "habitat_subtotal_computed": 37,
+     "nature_tokens": 1,
+     "total_written": 96,
+     "arithmetic_ok": true
+    }
+   ],
+   "winners_by_written_total": [
+    "Ri"
+   ],
+   "notes": [
+    "Single pad from the photo uploaded on 29 Dec 2026. Nimi's wildlife subtotal was overwritten on the pad and is read as 61, which matches her cells and total."
+   ],
+   "date_best_guess": "2026-12-29",
+   "winner_after_nature_token_tiebreak": [
+    "Ri"
+   ],
+   "game_no": 44
   }
  ]
 }

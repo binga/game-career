@@ -218,6 +218,13 @@ g(13,'c1r1','26-12-2026','2026-12-26','clear',[
  P('Ni',[10,11,17,14,5],57,[(6,0),(5,0),(8,1),(7,0),(8,2)],37,0,94)],
  notes=['Single pad from the photo uploaded on 26 Dec 2026.'])
 
+g(14,'c1r1','29-12-2026','2026-12-29','clear',[
+ P('Ri',[19,15,10,16,5],65,[(6,2),(7,1),(5,0),(4,0),(6,2)],33,2,100),
+ P('Ph',[4,11,15,25,5],60,[(6,2),(6,0),(8,0),(7,0),(6,2)],37,1,98),
+ P('Ni',[0,13,15,23,10],61,[(4,0),(6,0),(11,3),(8,2),(3,0)],37,1,99),
+ P('Su',[19,11,12,9,7],58,[(4,0),(9,3),(8,0),(8,2),(3,0)],37,1,96)],
+ notes=['Single pad from the photo uploaded on 29 Dec 2026. Nimi\'s wildlife subtotal was overwritten on the pad and is read as 61, which matches her cells and total.'])
+
 out=[]
 issues=[]
 for i,gm in enumerate(G):
@@ -245,7 +252,7 @@ for i,gm in enumerate(G):
     tot={p['name']:p['total_written'] for p in players if p['total_written'] is not None}
     mx=max(tot.values()); winners=[n for n,v in tot.items() if v==mx]
     out.append(dict(id=gid,date=gm['iso'],date_raw=gm['date_raw'],date_confidence=gm['date_conf'],date_prefix_text=gm['prefix'],
-        source_photo=['photo1.jpg (c1a15e34….jpg)','photo2.jpg (01M5SFKR….jpg)','photo upload 25 Oct 2026 (single pad)','photo upload 27 Oct 2026 (single pad)','photo upload 7 Nov 2026 (single pad)','photo upload 9 Nov 2026 (single pad)','photo upload 5 Dec 2026 (single pad)','photo upload 10 Dec 2026 (single pad)','photo upload 13 Dec 2026 (single pad)','photo upload 14 Dec 2026 (single pad)','photo upload 18 Dec 2026 (single pad)','photo upload 20 Dec 2026 (single pad)','photo upload 26 Dec 2026 (single pad)'][gm['photo']-1],
+        source_photo=['photo1.jpg (c1a15e34….jpg)','photo2.jpg (01M5SFKR….jpg)','photo upload 25 Oct 2026 (single pad)','photo upload 27 Oct 2026 (single pad)','photo upload 7 Nov 2026 (single pad)','photo upload 9 Nov 2026 (single pad)','photo upload 5 Dec 2026 (single pad)','photo upload 10 Dec 2026 (single pad)','photo upload 13 Dec 2026 (single pad)','photo upload 14 Dec 2026 (single pad)','photo upload 18 Dec 2026 (single pad)','photo upload 20 Dec 2026 (single pad)','photo upload 26 Dec 2026 (single pad)','photo upload 29 Dec 2026 (single pad)'][gm['photo']-1],
         grid_position=dict(col=int(gm['pos'][1]),row=int(gm['pos'][3]),note='position in the photo as taken (landscape, pads sideways): col 1 = leftmost column of pads, row 1 = top'),
         crop=f"crops/p{gm['photo']}_{gm['pos']}.jpg", num_players=len(players), players=players,
         winners_by_written_total=winners, notes=gm['notes']))
